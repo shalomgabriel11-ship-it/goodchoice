@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { useCart } from "../context/CartContext";
+import { Button as StatefulButton } from "@/components/ui/stateful-button";
 import { CustomIcon, IconUsers, IconClock, IconShield, IconPhone, IconWA } from "../components/Icons";
 import { Footer } from "../components/Layout";
 
@@ -67,15 +68,15 @@ export const Catering: React.FC = () => {
               <p className="font-sans text-[12px] text-cream/35 mb-8">
                 Au piga simu moja kwa moja: <span className="text-ochre font-bold">0714 747 693</span>
               </p>
-              <a
-                href="https://wa.me/message/OXKTOKYS2L7NC1"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 h-[46px] px-6 bg-[#25d366] text-white rounded-btn font-sans text-[12px] font-bold uppercase tracking-wider"
+              <StatefulButton
+                onClick={triggerOrder}
+                loadingText="Inafungua..."
+                successText="Tayari!"
+                className="inline-flex items-center justify-center gap-2 h-[46px] px-6 bg-[#25d366] hover:bg-[#22c35e] text-white rounded-btn font-sans text-[12px] font-bold uppercase tracking-wider select-none shrink-0"
               >
                 <IconWA size={16} />
                 Chat on WhatsApp
-              </a>
+              </StatefulButton>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
@@ -180,14 +181,16 @@ export const Catering: React.FC = () => {
                 >
                   Submit Request
                 </button>
-                <button
+                <StatefulButton
                   type="button"
                   onClick={triggerOrder}
-                  className="flex items-center justify-center gap-2 h-[48px] bg-[#25d366] text-white rounded-btn font-sans text-[11px] font-bold uppercase tracking-wider hover:bg-[#22c35e] transition-colors cursor-pointer"
+                  loadingText="Inafungua..."
+                  successText="Tayari!"
+                  className="flex items-center justify-center gap-2 h-[48px] bg-[#25d366] hover:bg-[#22c35e] text-white rounded-btn font-sans text-[11px] font-bold uppercase tracking-wider select-none shrink-0"
                 >
                   <IconWA size={14} />
                   WhatsApp
-                </button>
+                </StatefulButton>
               </div>
             </form>
           )}
@@ -281,15 +284,18 @@ export const Catering: React.FC = () => {
                 </div>
                 0714 747 693
               </a>
-              <button
+              <StatefulButton
                 onClick={triggerOrder}
-                className="flex items-center gap-3 font-sans text-[13px] text-[#25d366] text-left w-full cursor-pointer"
+                loadingText="Inafungua..."
+                successText="Tayari!"
+                variant="ghost"
+                className="flex items-center gap-3 font-sans text-[13px] text-[#25d366] text-left w-full cursor-pointer hover:bg-transparent h-auto p-0 justify-start"
               >
-                <div className="w-8 h-8 rounded-full bg-[#25d366]/10 border border-[#25d366]/20 flex items-center justify-center">
+                <div className="w-8 h-8 rounded-full bg-[#25d366]/10 border border-[#25d366]/20 flex items-center justify-center shrink-0">
                   <IconWA size={14} cl="text-[#25d366]" />
                 </div>
                 WhatsApp Us
-              </button>
+              </StatefulButton>
             </div>
           </div>
         </div>

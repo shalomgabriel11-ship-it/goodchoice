@@ -47,12 +47,16 @@ export const FloatingVideoPlayer: React.FC<FloatingVideoPlayerProps> = ({ src, o
 
   useEffect(() => {
     const handleScroll = () => {
+      if (currentSrc.includes("instagram.com")) {
+        setIsPip(false);
+        return;
+      }
       setIsPip(window.scrollY > 250);
     };
     window.addEventListener("scroll", handleScroll, { passive: true });
     handleScroll();
     return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  }, [currentSrc]);
 
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     if (!isPip || (e.target as HTMLElement).closest(".no-drag")) return;
@@ -121,6 +125,16 @@ export const FloatingVideoPlayer: React.FC<FloatingVideoPlayerProps> = ({ src, o
   };
 
   const isMobile = typeof window !== "undefined" && window.innerWidth < 768;
+  const isInstagram = currentSrc.includes("instagram.com");
+
+  const getInstagramEmbedUrl = (url: string) => {
+    let cleanUrl = url.split("?")[0];
+    if (!cleanUrl.endsWith("/")) {
+      cleanUrl += "/";
+    }
+    return `${cleanUrl}embed/captioned/`;
+  };
+
   const containerStyle: React.CSSProperties = isPip
     ? {
         width: isMobile ? "100%" : "320px",
@@ -137,7 +151,7 @@ export const FloatingVideoPlayer: React.FC<FloatingVideoPlayerProps> = ({ src, o
         top: "0px",
         left: "0px",
         borderRadius: "0px",
-        backgroundColor: "rgba(10,9,8,0.95)"
+        backgroundColor: "rgba(10,9,8,0.96)"
       };
 
   const transitionClass = dragRef.current.isDragging
@@ -158,20 +172,38 @@ export const FloatingVideoPlayer: React.FC<FloatingVideoPlayerProps> = ({ src, o
     >
       {!isPip && <div className="absolute inset-0 z-0 cursor-pointer" onClick={onClose} />}
 
-      <video
-        ref={videoRef}
-        src={currentSrc}
-        className={`relative z-10 w-full object-cover transition-all duration-[400ms] ease-[cubic-bezier(0.25,1,0.5,1)] ${
-          isPip
-            ? "h-full"
-            : "max-w-[900px] w-[90%] max-h-[80vh] rounded-[8px] shadow-[0_0_80px_rgba(220,38,38,0.2)] border border-white/10"
-        }`}
-        autoPlay
-        playsInline
-        onTimeUpdate={handleTimeUpdate}
-        onEnded={() => setIsPlaying(false)}
-        onClick={togglePlay}
-      />
+      {isInstagram ? (
+        <div
+          className={`relative z-10 flex items-center justify-center transition-all duration-[400ms] ease-[cubic-bezier(0.25,1,0.5,1)] ${
+            isPip
+              ? "w-full h-full"
+              : "w-[92%] sm:w-[350px] md:w-[380px] h-[78vh] sm:h-[82vh] md:h-[85vh] max-h-[780px] rounded-[16px] overflow-hidden shadow-[0_0_80px_rgba(193,39,45,0.25)] border border-white/10 bg-[#121212]"
+          }`}
+        >
+          <iframe
+            src={getInstagramEmbedUrl(currentSrc)}
+            className="w-full h-full border-0 rounded-[16px]"
+            allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+            allowFullScreen
+            title="Instagram Reel Video"
+          />
+        </div>
+      ) : (
+        <video
+          ref={videoRef}
+          src={currentSrc}
+          className={`relative z-10 w-full object-cover transition-all duration-[400ms] ease-[cubic-bezier(0.25,1,0.5,1)] ${
+            isPip
+              ? "h-full"
+              : "max-w-[900px] w-[90%] max-h-[80vh] rounded-[8px] shadow-[0_0_80px_rgba(220,38,38,0.2)] border border-white/10"
+          }`}
+          autoPlay
+          playsInline
+          onTimeUpdate={handleTimeUpdate}
+          onEnded={() => setIsPlaying(false)}
+          onClick={togglePlay}
+        />
+      )}
 
       {/* Controls Overlay */}
       <div
@@ -188,7 +220,7 @@ export const FloatingVideoPlayer: React.FC<FloatingVideoPlayerProps> = ({ src, o
         }
       >
         <div className={`flex items-center justify-end gap-3 pointer-events-auto ${!isPip ? "absolute top-6 right-6" : ""}`}>
-          {!isPip && (
+          {!isPip && !isInstagram && (
             <label className="h-8 flex items-center justify-center rounded-[4px] bg-[#dc2626] text-white hover:bg-[#b91c1c] transition-all cursor-pointer px-4 border border-[#dc2626] hover:border-[#b91c1c] uppercase text-[11px] font-sans font-bold tracking-wider gap-2 shadow-md">
               <svg width="12" height="12" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5" fill="none">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/>
@@ -220,57 +252,59 @@ export const FloatingVideoPlayer: React.FC<FloatingVideoPlayerProps> = ({ src, o
           </button>
         </div>
 
-        <div
-          className={`flex flex-col gap-3 pointer-events-auto ${
-            !isPip ? "absolute bottom-8 left-1/2 -translate-x-1/2 w-[90%] max-w-[800px]" : ""
-          }`}
-        >
+        {!isInstagram && (
           <div
-            className="w-full h-1.5 bg-white/20 rounded-full cursor-pointer relative overflow-hidden group"
-            onClick={handleSeek}
+            className={`flex flex-col gap-3 pointer-events-auto ${
+              !isPip ? "absolute bottom-8 left-1/2 -translate-x-1/2 w-[90%] max-w-[800px]" : ""
+            }`}
           >
             <div
-              className="absolute top-0 left-0 h-full bg-[#dc2626] transition-all duration-100 ease-linear"
-              style={{ width: `${progress}%` }}
-            />
-            <div className="absolute inset-0 bg-white/20 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
-          </div>
+              className="w-full h-1.5 bg-white/20 rounded-full cursor-pointer relative overflow-hidden group"
+              onClick={handleSeek}
+            >
+              <div
+                className="absolute top-0 left-0 h-full bg-[#dc2626] transition-all duration-100 ease-linear"
+                style={{ width: `${progress}%` }}
+              />
+              <div className="absolute inset-0 bg-white/20 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
+            </div>
 
-          <div className="flex items-center justify-between px-1 pb-1">
-            <button onClick={togglePlay} className="text-white hover:text-[#dc2626] transition-colors drop-shadow-md">
-              {isPlaying ? (
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
-                  <rect x="6" y="4" width="4" height="16" rx="1" />
-                  <rect x="14" y="4" width="4" height="16" rx="1" />
-                </svg>
-              ) : (
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M7 4v16l13-8z" />
-                </svg>
+            <div className="flex items-center justify-between px-1 pb-1">
+              <button onClick={togglePlay} className="text-white hover:text-[#dc2626] transition-colors drop-shadow-md">
+                {isPlaying ? (
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                    <rect x="6" y="4" width="4" height="16" rx="1" />
+                    <rect x="14" y="4" width="4" height="16" rx="1" />
+                  </svg>
+                ) : (
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M7 4v16l13-8z" />
+                  </svg>
+                )}
+              </button>
+              {!isPip && (
+                <div className="flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 bg-[#dc2626] rounded-full" />
+                  <span className="font-sans text-[11px] text-white/50 uppercase tracking-widest font-bold">
+                    Good Choice Restaurant
+                  </span>
+                </div>
               )}
-            </button>
-            {!isPip && (
-              <div className="flex items-center gap-2">
-                <span className="w-1.5 h-1.5 bg-[#dc2626] rounded-full" />
-                <span className="font-sans text-[11px] text-white/50 uppercase tracking-widest font-bold">
-                  Good Choice Restaurant
-                </span>
-              </div>
-            )}
-            <button onClick={toggleMute} className="text-white hover:text-[#dc2626] transition-colors drop-shadow-md">
-              {isMuted ? (
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M11 5L6 9H2v6h4l5 4V5zm8.54 7c0-1.77-1.02-3.29-2.54-4.03v8.05c1.52-.73 2.54-2.25 2.54-4.02zM16 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z" />
-                  <line x1="1" y1="1" x2="23" y2="23" stroke="currentColor" strokeWidth="2" />
-                </svg>
-              ) : (
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M11 5L6 9H2v6h4l5 4V5zm8.54 7c0-1.77-1.02-3.29-2.54-4.03v8.05c1.52-.73 2.54-2.25 2.54-4.02zM16 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z" />
-                </svg>
-              )}
-            </button>
+              <button onClick={toggleMute} className="text-white hover:text-[#dc2626] transition-colors drop-shadow-md">
+                {isMuted ? (
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M11 5L6 9H2v6h4l5 4V5zm8.54 7c0-1.77-1.02-3.29-2.54-4.03v8.05c1.52-.73 2.54-2.25 2.54-4.02zM16 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z" />
+                    <line x1="1" y1="1" x2="23" y2="23" stroke="currentColor" strokeWidth="2" />
+                  </svg>
+                ) : (
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M11 5L6 9H2v6h4l5 4V5zm8.54 7c0-1.77-1.02-3.29-2.54-4.03v8.05c1.52-.73 2.54-2.25 2.54-4.02zM16 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z" />
+                  </svg>
+                )}
+              </button>
+            </div>
           </div>
-        </div>
+        )}
       </div>
     </div>
   );

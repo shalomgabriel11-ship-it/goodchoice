@@ -1,12 +1,13 @@
 import React, { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { useCart } from "../context/CartContext";
+import { Button as StatefulButton } from "@/components/ui/stateful-button";
 import { CustomIcon, IconPhone, IconWA } from "../components/Icons";
 import { Btn } from "../components/Layout";
 
 export const OrderTracking: React.FC = () => {
   const { id } = useParams<{ id: string }>();
-  const { cart, cartTotal } = useCart();
+  const { cart, cartTotal, triggerOrder } = useCart();
   const [step, setStep] = useState(1);
   const [timeLeft, setTimeLeft] = useState(32);
   const navigate = useNavigate();
@@ -187,14 +188,14 @@ export const OrderTracking: React.FC = () => {
                 >
                   <IconPhone size={12} /> Call Rider
                 </a>
-                <a
-                  href="https://wa.me/message/OXKTOKYS2L7NC1"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-2 h-[42px] bg-[#25d366]/10 border border-[#25d366]/20 text-[#25d366] hover:bg-[#25d366]/15 rounded-btn font-sans text-[11px] font-bold uppercase tracking-wider transition-colors"
+                <StatefulButton
+                  onClick={triggerOrder}
+                  loadingText="Inafungua..."
+                  successText="Tayari!"
+                  className="flex items-center justify-center gap-2 h-[42px] bg-[#25d366]/10 border border-[#25d366]/20 text-[#25d366] hover:bg-[#25d366]/15 rounded-btn font-sans text-[11px] font-bold uppercase tracking-wider select-none shrink-0"
                 >
                   <IconWA size={12} /> WhatsApp
-                </a>
+                </StatefulButton>
               </div>
             </div>
           ) : (

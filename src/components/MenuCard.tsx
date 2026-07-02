@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { MenuItem } from "../types";
 import { useCart } from "../context/CartContext";
 import { CustomIcon, IconPlus, IconCheck, IconClock } from "./Icons";
+import { GlowCard } from "@/components/ui/spotlight-card";
 
 interface MenuCardProps {
   item: MenuItem;
@@ -21,59 +22,68 @@ export const MenuCard: React.FC<MenuCardProps> = ({ item, onClick, className = "
   };
 
   return (
-    <div
+    <GlowCard
+      glowColor="orange"
+      customSize={true}
       onClick={() => onClick(item)}
-      className={`relative aspect-square bg-obs3 rounded-card overflow-hidden cursor-pointer transition-all duration-300 hover:-translate-y-1 hover:border-ochre/30 hover:shadow-[0_8px_30px_rgba(0,0,0,0.5)] group flex flex-col justify-between border border-obs4/80 ${className}`}
+      className={`relative aspect-square cursor-pointer group overflow-hidden bg-obs2 border border-obs3 rounded-[18px] transition-all duration-300 hover:shadow-2xl hover:border-ochre/30 flex flex-col justify-between p-0 ${className}`}
     >
-      <div className="h-[48%] w-full bg-gradient-to-br from-obs4/50 to-obs2 relative flex items-center justify-center overflow-hidden border-b border-obs4">
+      {/* Upper Emoji/Image Section */}
+      <div className="h-[48%] w-full bg-obs3/40 relative flex items-center justify-center overflow-hidden border-b border-obs3/50 rounded-t-[18px]">
         {item.badge && (
-          <div className="absolute top-2.5 left-2.5 bg-ochre text-obs text-[9px] uppercase tracking-wider font-bold px-2 py-0.5 rounded-sm border border-ochre2/20">
+          <div className="absolute top-3 left-3 bg-[#dc2626] text-white text-[8px] uppercase tracking-[0.15em] font-extrabold px-2.5 py-0.5 rounded-full border border-red-500/20 shadow-sm z-20">
             {item.badge}
           </div>
         )}
-        <div className="absolute top-2.5 right-2.5 bg-obs2/90 text-cream2 text-[9px] font-bold px-2 py-0.5 rounded-chip border border-obs4 shadow flex items-center gap-1">
-          <IconClock size={10} cl="text-teal2" />
+        <div className="absolute top-3 right-3 bg-obs2/80 text-cream text-[9px] font-extrabold px-2.5 py-0.5 rounded-full border border-obs3 shadow-sm flex items-center gap-1 select-none backdrop-blur-md z-20">
+          <IconClock size={11} cl="text-[#10b981]" />
           {item.time}m
         </div>
-        <span className="group-hover:scale-110 transition-transform duration-300 flex items-center justify-center">
+        <span className="group-hover:scale-110 transition-transform duration-500 flex items-center justify-center select-none z-10">
           <CustomIcon
             symbol={item.emoji}
-            size={44}
-            cl="w-16 h-16 sm:w-14 sm:h-14 md:w-11 md:h-11 text-ochre2/80 group-hover:text-ochre2 transition-all"
+            size={48}
+            cl="w-18 h-18 sm:w-16 sm:h-16 md:w-12 md:h-12 transition-all filter drop-shadow-[0_4px_12px_rgba(0,0,0,0.3)]"
           />
         </span>
       </div>
-      <div className="h-[52%] p-4 sm:p-3.5 flex flex-col justify-between">
+
+      {/* Lower Details Section */}
+      <div className="h-[52%] p-4 sm:p-3.5 flex flex-col justify-between bg-obs2/60 backdrop-blur-xs rounded-b-[18px] z-10">
         <div>
           <div className="flex gap-1.5 mb-1.5 flex-wrap">
             {item.tags.slice(0, 2).map((t) => (
-              <span key={t} className="text-[10px] md:text-[9px] font-bold text-ochre uppercase tracking-wider">
+              <span key={t} className="text-[9px] font-extrabold text-[#dc2626] uppercase tracking-widest font-sans">
                 {t}
               </span>
             ))}
           </div>
-          <h3 className="font-serif text-lg sm:text-base md:text-[15px] font-semibold leading-snug text-cream group-hover:text-ochre2 transition-colors line-clamp-1">
+          <h3 className="font-serif text-base sm:text-sm md:text-[15.5px] font-extrabold leading-snug text-cream group-hover:text-ochre transition-colors duration-300 line-clamp-1">
             {item.name}
           </h3>
-          <p className="font-sans text-sm sm:text-xs md:text-[11px] text-cream2/55 leading-relaxed line-clamp-2 mt-1 sm:mt-0">
+          <p className="font-sans text-[11px] text-cream/55 leading-relaxed line-clamp-2 mt-1 select-none">
             {item.desc}
           </p>
         </div>
-        <div className="flex items-center justify-between pt-2.5 border-t border-obs4/50">
-          <div className="font-serif font-bold text-base sm:text-sm md:text-[14px] text-cream">
+        
+        <div className="flex items-center justify-between pt-2.5 border-t border-obs3/60">
+          <div className="font-serif font-extrabold text-sm sm:text-xs md:text-[14.5px] text-cream">
             TZS {item.price.toLocaleString()}
           </div>
           <button
             onClick={handleAdd}
-            className={`w-9 h-9 sm:w-8 sm:h-8 rounded-full flex items-center justify-center transition-all duration-200 ${
-              added ? "bg-teal text-obs scale-110" : "bg-ochre text-obs hover:bg-ochre2"
+            className={`w-8 h-8 rounded-full border border-obs3 flex items-center justify-center transition-all duration-300 select-none cursor-pointer ${
+              added
+                ? "bg-[#10b981] text-[#0c0f14] shadow-sm scale-105 border-transparent"
+                : "bg-[#dc2626] text-cream shadow-sm hover:bg-[#b91c1c] hover:scale-105 active:scale-95 border-transparent"
             }`}
           >
-            {added ? <IconCheck size={16} /> : <IconPlus size={16} />}
+            {added ? <IconCheck size={14} /> : <IconPlus size={14} />}
           </button>
         </div>
       </div>
-    </div>
+    </GlowCard>
   );
 };
+
 export default MenuCard;

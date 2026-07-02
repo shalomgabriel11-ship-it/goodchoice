@@ -14,6 +14,20 @@
   --color-teal: #10b981;
   --color-teal2: #059669;
 
+  --color-primary: var(--color-cream);
+  --color-primary-foreground: var(--color-obs);
+  --color-secondary: var(--color-obs4);
+  --color-secondary-foreground: var(--color-cream);
+  --color-destructive: var(--color-ochre);
+  --color-destructive-foreground: var(--color-obs);
+  --color-accent: var(--color-obs2);
+  --color-accent-foreground: var(--color-cream);
+  --color-border: var(--color-obs3);
+  --color-input: var(--color-obs3);
+  --color-background: var(--color-obs);
+  --color-foreground: var(--color-cream);
+  --color-ring: var(--color-ochre);
+
   --font-serif: "Playfair Display", Georgia, serif;
   --font-sans: "Inter", system-ui, sans-serif;
   

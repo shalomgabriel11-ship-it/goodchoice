@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { useCart } from "../context/CartContext";
+import { Button as StatefulButton } from "@/components/ui/stateful-button";
 import { CustomIcon, IconWA, IconPhone, IconMapPin, IconClock } from "../components/Icons";
 
 export const Contact: React.FC = () => {
@@ -40,9 +41,12 @@ export const Contact: React.FC = () => {
         <div>
           <h2 className="font-serif text-[26px] text-cream mb-6">Quick Contact</h2>
           <div className="space-y-4 mb-8">
-            <button
+            <StatefulButton
               onClick={triggerOrder}
-              className="flex items-center gap-4 bg-[#25d366]/10 border border-[#25d366]/30 rounded-[14px] p-5 hover:bg-[#25d366]/15 transition-colors group w-full text-left cursor-pointer"
+              loadingText="Inafungua..."
+              successText="Tayari!"
+              variant="ghost"
+              className="flex items-center gap-4 bg-[#25d366]/10 border border-[#25d366]/30 rounded-[14px] p-5 hover:bg-[#25d366]/15 transition-all group w-full text-left cursor-pointer h-auto justify-start select-none"
             >
               <div className="w-12 h-12 rounded-full bg-[#25d366] flex items-center justify-center text-white shrink-0">
                 <IconWA size={20} />
@@ -53,8 +57,8 @@ export const Contact: React.FC = () => {
                 </div>
                 <div className="font-sans text-[11px] text-cream/50 mt-0.5">Fastest way — click to open WhatsApp</div>
               </div>
-              <div className="text-cream/30 group-hover:text-[#25d366] transition-colors">→</div>
-            </button>
+              <div className="text-cream/30 group-hover:text-[#25d366] transition-colors shrink-0">→</div>
+            </StatefulButton>
             
             <a
               href="tel:0714747693"
@@ -122,13 +126,15 @@ export const Contact: React.FC = () => {
               <p className="font-sans text-[13px] text-cream/50 mb-6 font-light">
                 Asante kwa ujumbe wako. Tutaufanyia kazi na kukujibu haraka iwezekanavyo.
               </p>
-              <button
+              <StatefulButton
                 onClick={triggerOrder}
-                className="inline-flex items-center gap-2 h-[46px] px-6 bg-[#25d366] text-white rounded-btn font-sans text-[12px] font-bold uppercase tracking-wider cursor-pointer"
+                loadingText="Inafungua..."
+                successText="Tayari!"
+                className="inline-flex items-center justify-center gap-2 h-[46px] px-6 bg-[#25d366] hover:bg-[#22c35e] text-white rounded-btn font-sans text-[12px] font-bold uppercase tracking-wider select-none shrink-0"
               >
                 <IconWA size={16} />
                 Chat Now on WhatsApp
-              </button>
+              </StatefulButton>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
@@ -176,14 +182,16 @@ export const Contact: React.FC = () => {
                 >
                   Send Message
                 </button>
-                <button
+                <StatefulButton
                   type="button"
                   onClick={triggerOrder}
-                  className="flex items-center justify-center gap-2 h-[48px] bg-[#25d366] text-white rounded-btn font-sans text-[11px] font-bold uppercase tracking-wider hover:bg-[#22c35e] transition-colors cursor-pointer"
+                  loadingText="Inafungua..."
+                  successText="Tayari!"
+                  className="flex items-center justify-center gap-2 h-[48px] bg-[#25d366] hover:bg-[#22c35e] text-white rounded-btn font-sans text-[11px] font-bold uppercase tracking-wider select-none shrink-0"
                 >
                   <IconWA size={14} />
                   WhatsApp
-                </button>
+                </StatefulButton>
               </div>
               <p className="font-sans text-[11px] text-cream/30 text-center">
                 Or call us directly at:{" "}

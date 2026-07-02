@@ -11,7 +11,7 @@ export interface CartContextType {
   cartTotal: number;
   showTrackToast: boolean;
   setShowTrackToast: (show: boolean) => void;
-  triggerOrder: () => void;
+  triggerOrder: () => Promise<void>;
 }
 
 export const CartCtx = createContext<CartContextType | undefined>(undefined);
@@ -59,8 +59,13 @@ export const CartProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   const cartTotal = cart.reduce((acc, item) => acc + item.price * item.qty, 0);
 
   const triggerOrder = () => {
-    window.open("https://wa.me/message/OXKTOKYS2L7NC1", "_blank");
-    setShowTrackToast(true);
+    return new Promise<void>((resolve) => {
+      setTimeout(() => {
+        window.open("https://wa.me/message/OXKTOKYS2L7NC1", "_blank");
+        setShowTrackToast(true);
+        resolve();
+      }, 1500);
+    });
   };
 
   return (

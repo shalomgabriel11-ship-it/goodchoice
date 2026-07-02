@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import { useCart } from "../context/CartContext";
+import { Button as StatefulButton } from "@/components/ui/stateful-button";
 import {
   IconMenu,
   IconCart,
@@ -20,9 +21,10 @@ import {
   Stars,
   CustomIcon
 } from "./Icons";
+import { NotificationBell } from "./NotificationBell";
 
 export const TopNav: React.FC = () => {
-  const { cartCount } = useCart();
+  const { cartCount, triggerOrder } = useCart();
   const navigate = useNavigate();
   const loc = useLocation();
   const [scrolled, setScrolled] = useState(false);
@@ -48,19 +50,19 @@ export const TopNav: React.FC = () => {
     <>
       <nav
         className={`h-[64px] fixed top-0 left-0 w-full z-40 flex items-center justify-between px-4 md:px-12 transition-all duration-300 ${
-          scrolled ? "bg-obs/95 backdrop-blur-md border-b border-obs3 shadow-lg" : "bg-obs border-b border-obs3"
+          scrolled ? "bg-white/95 backdrop-blur-md border-b border-gray-100 shadow-sm" : "bg-white border-b border-gray-100"
         }`}
       >
         <div className="md:hidden">
-          <button onClick={() => setMenuOpen((o) => !o)} className="text-cream/70 hover:text-cream">
+          <button onClick={() => setMenuOpen((o) => !o)} className="text-[#111827]/70 hover:text-[#111827]">
             {menuOpen ? <IconX size={22} /> : <IconMenu size={22} />}
           </button>
         </div>
         <Link
           to="/"
-          className="font-serif text-[22px] font-light text-cream absolute left-1/2 -translate-x-1/2 md:static md:translate-x-0 whitespace-nowrap"
+          className="font-serif text-[22px] font-light text-[#111827] absolute left-1/2 -translate-x-1/2 md:static md:translate-x-0 whitespace-nowrap"
         >
-          Good <span className="text-ochre">Choice</span>
+          Good <span className="text-[#dc2626] font-normal italic">Choice</span>
         </Link>
         <div className="hidden md:flex items-center gap-8 absolute left-1/2 -translate-x-1/2">
           {links.map((l) => (
@@ -68,7 +70,7 @@ export const TopNav: React.FC = () => {
               key={l.to}
               to={l.to}
               className={`font-sans text-[11px] tracking-[0.12em] uppercase transition-colors ${
-                loc.pathname === l.to ? "text-ochre" : "text-cream/60 hover:text-cream"
+                loc.pathname === l.to ? "text-[#dc2626] font-bold" : "text-gray-500 hover:text-[#111827] font-medium"
               }`}
             >
               {l.label}
@@ -76,10 +78,11 @@ export const TopNav: React.FC = () => {
           ))}
         </div>
         <div className="flex items-center gap-4">
-          <div className="relative cursor-pointer text-cream/70 hover:text-cream" onClick={() => navigate("/menu")}>
+          <NotificationBell />
+          <div className="relative cursor-pointer text-gray-500 hover:text-[#111827]" onClick={() => navigate("/menu")}>
             <IconCart size={20} />
             {cartCount > 0 && (
-              <span className="absolute -top-2 -right-2 bg-ochre text-obs w-[18px] h-[18px] rounded-full text-[10px] font-bold flex items-center justify-center">
+              <span className="absolute -top-2 -right-2 bg-[#dc2626] text-white w-[18px] h-[18px] rounded-full text-[10px] font-bold flex items-center justify-center">
                 {cartCount}
               </span>
             )}
@@ -88,7 +91,7 @@ export const TopNav: React.FC = () => {
             href="https://wa.me/message/OXKTOKYS2L7NC1"
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden md:inline-flex items-center gap-1.5 bg-[#25d366] text-white py-[9px] px-[16px] rounded-btn font-sans text-[11px] font-bold uppercase tracking-wider hover:bg-[#22c35e] transition-colors"
+            className="hidden md:inline-flex items-center gap-1.5 bg-[#10b981] text-white py-[9px] px-[16px] rounded-[4px] font-sans text-[11px] font-bold uppercase tracking-wider hover:bg-[#059669] transition-colors"
           >
             <IconWA size={14} />
             Order Now
@@ -109,14 +112,14 @@ export const TopNav: React.FC = () => {
               </Link>
             ))}
             <div className="mt-8 flex flex-col gap-3">
-              <a
-                href="https://wa.me/message/OXKTOKYS2L7NC1"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 h-[50px] bg-[#25d366] text-white rounded-btn font-sans text-[12px] font-bold uppercase tracking-wider"
+              <StatefulButton
+                onClick={triggerOrder}
+                loadingText="Inafungua..."
+                successText="Tayari!"
+                className="flex items-center justify-center gap-2 h-[50px] bg-[#25d366] hover:bg-[#20ba5a] text-white rounded-btn font-sans text-[12px] font-bold uppercase tracking-wider w-full text-center select-none"
               >
                 <IconWA size={18} /> Order on WhatsApp
-              </a>
+              </StatefulButton>
               <a
                 href="tel:0714747693"
                 className="flex items-center justify-center gap-2 h-[50px] bg-obs2 border border-obs3 text-cream rounded-btn font-sans text-[12px] font-bold uppercase tracking-wider"
@@ -131,37 +134,13 @@ export const TopNav: React.FC = () => {
   );
 };
 
+import { FloatingDock } from "@/components/ui/floating-dock";
+
 export const BottomNav: React.FC = () => {
   const loc = useLocation();
   if (loc.pathname.startsWith("/order")) return null;
 
-  const tabs = [
-    { to: "/", label: "Home", icon: IconHome },
-    { to: "/menu", label: "Menu", icon: IconList },
-    { to: "/catering", label: "Cater", icon: IconUsers },
-    { to: "/contact", label: "Contact", icon: IconMapPin }
-  ];
-
-  return (
-    <div className="md:hidden fixed bottom-0 left-0 w-full h-[60px] bg-obs4 border-t border-obs3 flex justify-around items-center z-40">
-      {tabs.map((tab) => {
-        const Icon = tab.icon;
-        const active = loc.pathname === tab.to;
-        return (
-          <Link
-            key={tab.to}
-            to={tab.to}
-            className={`flex flex-col items-center justify-center w-[60px] h-full transition-colors ${
-              active ? "text-ochre" : "text-cream/35"
-            }`}
-          >
-            <Icon size={20} cl="mb-1" />
-            <span className="text-[9px] font-sans">{tab.label}</span>
-          </Link>
-        );
-      })}
-    </div>
-  );
+  return <FloatingDock />;
 };
 
 export const Footer: React.FC = () => (
