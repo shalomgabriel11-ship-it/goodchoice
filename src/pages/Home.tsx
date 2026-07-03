@@ -7,6 +7,8 @@ import { MenuItem } from "../types";
 import { MenuCard } from "../components/MenuCard";
 import { DishDrawer } from "../components/DishDrawer";
 import { FloatingVideoPlayer } from "../components/FloatingVideoPlayer";
+import { SafeVideo } from "../components/SafeVideo";
+import { motion, AnimatePresence } from "motion/react";
 import {
   CustomIcon,
   IconClock,
@@ -24,6 +26,69 @@ import {
 } from "../components/Icons";
 import { Btn, FloatingWA } from "../components/Layout";
 import { Testimonials } from "@/components/ui/demo";
+
+const HERO_SLIDES = [
+  {
+    id: 59,
+    name: "Family Combo Box",
+    price: 150000,
+    desc: "Platter kubwa sana inayotosha watu 10 hadi 15. Inajumuisha wali, pilau, kuku kienyeji wawili, nyama choma, ndizi na soda.",
+    image: "https://lh3.googleusercontent.com/d/14nDQNwPAHV1eYji7KYq22tkNuFs3jhKy",
+    badge: "Family Special",
+    emoji: "🎉",
+    cat: "Ofa Maalum"
+  },
+  {
+    id: 1,
+    name: "Ugali Kisamvu na Samaki",
+    price: 3000,
+    desc: "Ugali mtamu moto unaosindikizwa na mboga za majani safi, kisamvu kilichopikwa kwa nazi, na samaki.",
+    image: "https://lh3.googleusercontent.com/d/1xZbgZHpH1TfJemQQ5RLfYaAq3PlTo0IJ",
+    badge: "Traditional",
+    emoji: "🥣",
+    cat: "Mchana & Usiku"
+  },
+  {
+    id: 58,
+    name: "Visinia Platter",
+    price: 30000,
+    desc: "Mchanganyiko maalum wa nyama ya choma, pilau pambe, viazi, na kachumbari safi.",
+    image: "https://lh3.googleusercontent.com/d/1LsS7JI5VtXf4S9N4s6drq9A3AnKmHH1o",
+    badge: "Sharing Platter",
+    emoji: "🫕",
+    cat: "Ofa Maalum"
+  },
+  {
+    id: 19,
+    name: "Biriani la Foil",
+    price: 10000,
+    desc: "Biriani ya kiwango cha juu ikiandaliwa na kuku robo wa kisasa mwenye viungo vya kutosha kwenye foil.",
+    image: "https://lh3.googleusercontent.com/d/1y8oem5J7Xu_rwOoSoP27ddwFm__BCJBk",
+    badge: "Bestseller",
+    emoji: "🍛",
+    cat: "Biriani Special"
+  },
+  {
+    id: 42,
+    name: "Chips Vuruga Mishikaki",
+    price: 10000,
+    desc: "Chips zilizovurugwa kwa mchuzi mnene, mishikaki and vipande vya soseji safi.",
+    image: "https://lh3.googleusercontent.com/d/1Jnej4G6SzXQOEWNTGtU7ysLdDhlWJiip",
+    badge: "Chaguo la Vijana",
+    emoji: "🍲",
+    cat: "Chips & Snacks"
+  },
+  {
+    id: 38,
+    name: "Samaki wa Kukaanga",
+    price: 20000,
+    desc: "Samaki mzima mkubwa aliyekaangwa vizuri kwa mafuta safi hadi kuwa mkavu na mtamu.",
+    image: "https://lh3.googleusercontent.com/d/1AWfiUF-gthh53q6W8mau_IvXuSpiXZGU",
+    badge: "Bahari Fresh",
+    emoji: "🐟",
+    cat: "Choma Choma"
+  }
+];
 
 // Mapping of custom badge texts for the featured items
 const featuredBadges: Record<number, string> = {
@@ -117,6 +182,14 @@ export const Home: React.FC = () => {
   const [videoOpen, setVideoOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
   const carouselRef = useRef<HTMLDivElement>(null);
+  const [heroIndex, setHeroIndex] = useState(0);
+
+  React.useEffect(() => {
+    const interval = setInterval(() => {
+      setHeroIndex((prev) => (prev + 1) % HERO_SLIDES.length);
+    }, 5500);
+    return () => clearInterval(interval);
+  }, []);
 
   const handleScroll = () => {
     if (!carouselRef.current) return;
@@ -142,106 +215,112 @@ export const Home: React.FC = () => {
   const partners = [
     {
       name: "Coca‑Cola",
-      bg: "#CC0000",
       logo: (
-        <svg viewBox="0 0 120 44" width="88" height="32" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <style>{`@import url('https://fonts.googleapis.com/css2?family=Pacifico&display=swap');`}</style>
-          </defs>
-          <rect width="120" height="44" rx="6" fill="#CC0000"/>
-          <path d="M8 28 Q30 18 60 26 Q90 34 112 24" stroke="rgba(255,255,255,0.25)" strokeWidth="6" fill="none" strokeLinecap="round"/>
-          <text x="60" y="28" textAnchor="middle" fontFamily="Georgia,serif" fontSize="17" fontStyle="italic" fontWeight="bold" fill="#fff" letterSpacing="-0.5">Coca-Cola</text>
-          <path d="M20 33 Q60 36 100 33" stroke="rgba(255,255,255,0.4)" strokeWidth="1" fill="none"/>
-        </svg>
+        <img
+          src="https://lh3.googleusercontent.com/d/1T3S0PPp0_WSOlDof_LVb--9vG7lriLiO"
+          alt="Coca-Cola"
+          className="h-11 md:h-12 w-auto object-contain bg-white px-4 py-1.5 rounded-md shadow-sm border border-obs3"
+          referrerPolicy="no-referrer"
+        />
       )
     },
     {
       name: "Pepsi",
-      bg: "#003087",
       logo: (
-        <svg viewBox="0 0 120 44" width="88" height="32" xmlns="http://www.w3.org/2000/svg">
-          <rect width="120" height="44" rx="6" fill="#003087"/>
-          <circle cx="20" cy="22" r="14" fill="#003087" stroke="#003087" strokeWidth="0"/>
-          <path d="M6 22 Q13 14 20 22 Q13 30 6 22z" fill="#CC0000"/>
-          <path d="M20 8 Q28 14 28 22 Q28 30 20 36 Q12 30 12 22 Q12 14 20 8z" fill="#CC0000"/>
-          <path d="M34 22 Q20 16 6 22" stroke="#fff" strokeWidth="1.5" fill="none"/>
-          <text x="72" y="27" textAnchor="middle" fontFamily="'Arial Black',Arial,sans-serif" fontSize="16" fontWeight="900" fill="#fff" letterSpacing="1">PEPSI</text>
-        </svg>
+        <img
+          src="https://lh3.googleusercontent.com/d/1289f4hGtkpl25dBRuXm5Lp1wteI80vdJ"
+          alt="Pepsi"
+          className="h-11 md:h-12 w-auto object-contain bg-white px-4 py-1.5 rounded-md shadow-sm border border-obs3"
+          referrerPolicy="no-referrer"
+        />
       )
     },
     {
-      name: "Asas",
-      bg: "#006633",
+      name: "WFP",
       logo: (
-        <svg viewBox="0 0 120 44" width="88" height="32" xmlns="http://www.w3.org/2000/svg">
-          <rect width="120" height="44" rx="6" fill="#006633"/>
-          <polygon points="20,8 22.6,16 31,16 24.2,21 26.8,29 20,24 13.2,29 15.8,21 9,16 17.4,16" fill="#FFD700"/>
-          <text x="72" y="28" textAnchor="middle" fontFamily="'Arial Black',Arial,sans-serif" fontSize="17" fontWeight="900" fill="#FFD700" letterSpacing="2">ASAS</text>
-          <rect x="40" y="32" width="64" height="1.5" rx="1" fill="rgba(255,215,0,0.35)"/>
-        </svg>
+        <img
+          src="https://lh3.googleusercontent.com/d/1lrbgvkw17t-MhV5arqZMZmSuX_FLm1HH"
+          alt="World Food Programme"
+          className="h-11 md:h-12 w-auto object-contain bg-white px-4 py-1.5 rounded-md shadow-sm border border-obs3"
+          referrerPolicy="no-referrer"
+        />
+      )
+    },
+    {
+      name: "Bakhresa Group",
+      logo: (
+        <img
+          src="https://lh3.googleusercontent.com/d/13U1pWoEPjOMirmYsThmwcQVqofR5yFwS"
+          alt="Bakhresa Group"
+          className="h-11 md:h-12 w-auto object-contain bg-white px-4 py-1.5 rounded-md shadow-sm border border-obs3"
+          referrerPolicy="no-referrer"
+        />
+      )
+    },
+    {
+      name: "Judiciary - Mahakama Kuu",
+      logo: (
+        <img
+          src="https://lh3.googleusercontent.com/d/177xy_kw9TJJNDrwnzhnCuZxAJUlzwG0j"
+          alt="Mahakama Kuu"
+          className="h-11 md:h-12 w-auto object-contain bg-white px-4 py-1.5 rounded-md shadow-sm border border-obs3"
+          referrerPolicy="no-referrer"
+        />
       )
     },
     {
       name: "Meat King",
-      bg: "#1a0000",
       logo: (
-        <svg viewBox="0 0 120 44" width="88" height="32" xmlns="http://www.w3.org/2000/svg">
-          <rect width="120" height="44" rx="6" fill="#1a0000"/>
-          <rect x="0" y="0" width="120" height="44" rx="6" fill="none" stroke="#8B0000" strokeWidth="1.5"/>
-          <path d="M10 34 L14 20 L20 28 L25 16 L30 28 L36 20 L40 34z" fill="#8B0000" stroke="#cc2200" strokeWidth="0.8"/>
-          <line x1="10" y1="34" x2="40" y2="34" stroke="#cc2200" strokeWidth="1.5"/>
-          <text x="76" y="21" textAnchor="middle" fontFamily="'Arial Black',Arial,sans-serif" fontSize="10" fontWeight="900" fill="#cc3300" letterSpacing="1.5">MEAT</text>
-          <text x="76" y="34" textAnchor="middle" fontFamily="'Arial Black',Arial,sans-serif" fontSize="11" fontWeight="900" fill="#fff" letterSpacing="2">KING</text>
-        </svg>
+        <img
+          src="https://lh3.googleusercontent.com/d/1YNeLgt1_x7qWUcu3wNL5jqq6_Opbx-bo"
+          alt="Meat King"
+          className="h-11 md:h-12 w-auto object-contain bg-white px-4 py-1.5 rounded-md shadow-sm border border-obs3"
+          referrerPolicy="no-referrer"
+        />
       )
     },
     {
-      name: "Mahakama Kuu",
-      bg: "#0B1F45",
+      name: "Booster Juice",
       logo: (
-        <svg viewBox="0 0 120 44" width="88" height="32" xmlns="http://www.w3.org/2000/svg">
-          <rect width="120" height="44" rx="6" fill="#0B1F45"/>
-          <rect x="0" y="0" width="120" height="44" rx="6" fill="none" stroke="#c9922a" strokeWidth="1"/>
-          <rect x="8" y="28" width="3" height="10" fill="#c9922a"/>
-          <rect x="13" y="24" width="3" height="14" fill="#c9922a"/>
-          <rect x="18" y="24" width="3" height="14" fill="#c9922a"/>
-          <rect x="23" y="28" width="3" height="10" fill="#c9922a"/>
-          <polygon points="15.5,14 25.5,24 5.5,24" fill="#c9922a" opacity="0.9"/>
-          <rect x="4" y="38" width="26" height="2.5" rx="1" fill="#c9922a"/>
-          <text x="76" y="21" textAnchor="middle" fontFamily="Georgia,serif" fontSize="9" fontWeight="bold" fill="#c9922a" letterSpacing="0.5">MAHAKAMA</text>
-          <text x="76" y="34" textAnchor="middle" fontFamily="Georgia,serif" fontSize="10" fontWeight="bold" fill="#fff" letterSpacing="1">KUU</text>
-        </svg>
+        <img
+          src="https://lh3.googleusercontent.com/d/1VHc0I1HsBMzhesG_RiLR1me48JMltVeE"
+          alt="Booster Juice"
+          className="h-11 md:h-12 w-auto object-contain bg-white px-4 py-1.5 rounded-md shadow-sm border border-obs3"
+          referrerPolicy="no-referrer"
+        />
       )
     },
     {
-      name: "Fresh Juice",
-      bg: "#E85D04",
+      name: "BP",
       logo: (
-        <svg viewBox="0 0 120 44" width="88" height="32" xmlns="http://www.w3.org/2000/svg">
-          <rect width="120" height="44" rx="6" fill="#E85D04"/>
-          <circle cx="20" cy="22" r="14" fill="#FB923C" stroke="#EA580C" strokeWidth="0.8"/>
-          <circle cx="20" cy="22" r="10" fill="#FED7AA" stroke="#FB923C" strokeWidth="0.6"/>
-          <line x1="20" y1="12" x2="20" y2="32" stroke="#EA580C" strokeWidth="0.8"/>
-          <line x1="10" y1="22" x2="30" y2="22" stroke="#EA580C" strokeWidth="0.8"/>
-          <line x1="13" y1="15" x2="27" y2="29" stroke="#EA580C" strokeWidth="0.6"/>
-          <line x1="13" y1="29" x2="27" y2="15" stroke="#EA580C" strokeWidth="0.6"/>
-          <path d="M20 8 Q25 4 26 7 Q22 6 20 8z" fill="#16A34A"/>
-          <text x="76" y="20" textAnchor="middle" fontFamily="'Arial Black',Arial,sans-serif" fontSize="10" fontWeight="900" fill="#fff" letterSpacing="1">FRESH</text>
-          <text x="76" y="33" textAnchor="middle" fontFamily="'Arial Black',Arial,sans-serif" fontSize="10" fontWeight="900" fill="#fff" letterSpacing="1">JUICE</text>
-        </svg>
+        <img
+          src="https://lh3.googleusercontent.com/d/11ccIvv61rM3k4V6qF17VchFedCKfiaKC"
+          alt="BP"
+          className="h-11 md:h-12 w-auto object-contain bg-white px-4 py-1.5 rounded-md shadow-sm border border-obs3"
+          referrerPolicy="no-referrer"
+        />
       )
     },
     {
-      name: "Azam Food",
-      bg: "#003F8A",
+      name: "Oryx Energies",
       logo: (
-        <svg viewBox="0 0 120 44" width="88" height="32" xmlns="http://www.w3.org/2000/svg">
-          <rect width="120" height="44" rx="6" fill="#003F8A"/>
-          <path d="M10 36 L20 10 L30 36z" fill="none" stroke="#FFD700" strokeWidth="2.5" strokeLinejoin="round"/>
-          <line x1="14" y1="28" x2="26" y2="28" stroke="#FFD700" strokeWidth="2"/>
-          <text x="76" y="20" textAnchor="middle" fontFamily="'Arial Black',Arial,sans-serif" fontSize="12" fontWeight="900" fill="#FFD700" letterSpacing="2">AZAM</text>
-          <text x="76" y="34" textAnchor="middle" fontFamily="Arial,sans-serif" fontSize="9" fontWeight="bold" fill="rgba(255,255,255,0.8)" letterSpacing="3">FOOD</text>
-        </svg>
+        <img
+          src="https://lh3.googleusercontent.com/d/1gaEWMTT8iVWGaaTxdKxxUdOVF0SnQ4Jn"
+          alt="Oryx Energies"
+          className="h-11 md:h-12 w-auto object-contain bg-white px-4 py-1.5 rounded-md shadow-sm border border-obs3 transition-transform hover:scale-105 duration-300"
+          referrerPolicy="no-referrer"
+        />
+      )
+    },
+    {
+      name: "StarTimes",
+      logo: (
+        <img
+          src="https://lh3.googleusercontent.com/d/17_DLwHX_HEAKTnwakPVcw6_niChR58xQ"
+          alt="StarTimes"
+          className="h-11 md:h-12 w-auto object-contain bg-white px-4 py-1.5 rounded-md shadow-sm border border-obs3 transition-transform hover:scale-105 duration-300"
+          referrerPolicy="no-referrer"
+        />
       )
     }
   ];
@@ -267,54 +346,69 @@ export const Home: React.FC = () => {
             {/* Giant Background Editorial Text */}
             <div className="absolute top-[-30px] md:top-[-75px] left-[-10px] md:left-[-35px] font-serif text-[74px] md:text-[180px] leading-none pointer-events-none tracking-tight select-none z-0 flex items-baseline">
               <span className="text-[#111827]/[0.035] font-light font-serif">The</span>
-              <span className="text-[#dc2626]/[0.035] italic ml-4 font-serif font-normal">Best</span>
+              <span className="text-[#dc2626]/[0.035] italic ml-4 font-serif font-normal">Good</span>
             </div>
             
             {/* Foreground Brand Header */}
             <h1 className="font-serif text-[42px] md:text-[84px] font-light leading-[1.02] text-[#111827] relative z-10 tracking-tight">
+              The Good
+              <br />
               <span className="italic text-[#dc2626] font-normal">Choice</span> for
               <br />
-              Tanzanian
-              <br />
-              Cuisine
+              Tanzanian Food
             </h1>
           </div>
 
           <p className="font-sans text-[13px] md:text-[15px] text-[#111827]/60 font-light leading-relaxed max-w-[460px] mb-8">
-            From hearty Pilau Pambe to grand Kisinia platters — authentic traditional Tanzanian cooking with catering for
-            events of all sizes.
+            From hearty <b>Pilau Pambe</b> to grand <b>Kisinia</b> platters — real Tanzanian home cooking, made fresh daily and ready for events of any size.
           </p>
-          <div className="flex flex-col sm:flex-row gap-3 items-center mb-8">
+          <div className="flex flex-col sm:flex-row gap-3.5 items-center mb-8 w-full sm:w-auto">
             <StatefulButton
               onClick={triggerOrder}
               loadingText="Inafungua..."
               successText="Tayari!"
-              className="inline-flex items-center justify-center gap-2 h-[50px] px-6 bg-[#10b981] text-white rounded-[4px] font-sans text-[12px] font-bold uppercase tracking-wider hover:bg-[#059669] transition-all w-full sm:w-auto shadow-md select-none"
+              className="inline-flex items-center justify-center gap-2.5 h-[54px] px-[26px] bg-[#C1272D] hover:bg-[#a61c21] text-white rounded-[12px] font-sans text-[15px] font-bold shadow-[0_10px_24px_-8px_rgba(193,39,45,0.55)] transition-all w-full sm:w-auto select-none cursor-pointer border-none"
             >
-              <IconWA size={18} />
+              <IconWA size={19} />
               Order on WhatsApp
             </StatefulButton>
-            <Btn variant="outline" className="h-[50px] text-[12px] w-full sm:w-auto rounded-[4px] border-[#dc2626] text-[#dc2626] hover:bg-[#dc2626] hover:text-white" onClick={() => navigate("/menu")}>
-              <IconList size={15} /> View Menu
+            <Btn
+              variant="outline"
+              className="inline-flex items-center justify-center gap-2 h-[54px] px-[24px] bg-transparent text-[#211509] rounded-[12px] font-sans text-[15px] font-bold border-[1.5px] border-[#211509] hover:bg-[#211509] hover:text-[#FBF3E7] transition-all w-full sm:w-auto cursor-pointer"
+              onClick={() => navigate("/menu")}
+            >
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" className="shrink-0">
+                <path d="M4 6h16M4 12h16M4 18h10" />
+              </svg>
+              View Menu
             </Btn>
-            
-            {/* VIDEO PLAY BUTTON */}
-            <div className="flex items-center justify-center gap-3">
-              <button
-                onClick={openVideo}
-                className="relative w-[50px] h-[50px] shrink-0 rounded-full"
-                aria-label="Watch our video"
-              >
-                <span className="play-ring" />
-                <span className="play-btn-inner">
-                  <svg width="18" height="18" viewBox="0 0 24 24" className="fill-[#dc2626]">
-                    <path d="M8 5v14l11-7z" />
-                  </svg>
-                </span>
-              </button>
-              <span className="text-[10px] uppercase font-bold tracking-widest text-[#dc2626] md:hidden" onClick={openVideo}>Watch Tour</span>
+          </div>
+          
+          {/* Video Welcome Card */}
+          <div
+            onClick={openVideo}
+            className="flex items-center gap-[14px] p-3 bg-white border border-[#211509]/12 rounded-[16px] max-w-[420px] cursor-pointer hover:shadow-[0_12px_28px_-14px_rgba(33,21,9,0.25)] hover:-translate-y-0.5 transition-all duration-200 select-none mb-8 group"
+          >
+            <div className="w-14 h-14 rounded-[12px] bg-gradient-to-br from-[#2f4b37] to-[#23392a] shrink-0 relative flex items-center justify-center">
+              <div className="w-[30px] h-[30px] rounded-full bg-white flex items-center justify-center shadow-sm">
+                <svg viewBox="0 0 24 24" fill="#211509" width="11" height="11" className="ml-0.5">
+                  <path d="M8 5v14l11-7z" />
+                </svg>
+              </div>
+            </div>
+            <div className="leading-tight">
+              <span className="block text-[10.5px] font-bold tracking-[0.06em] uppercase text-[#2f4b37] font-mono">
+                30 sec · Karibu
+              </span>
+              <div className="text-[14.5px] font-bold text-[#211509] mt-0.5 group-hover:text-[#dc2626] transition-colors">
+                Meet the owner — a welcome from our kitchen
+              </div>
+              <div className="text-[12.5px] text-[#4a3a2c]/80 mt-0.5">
+                Watch why Mbeya calls us the good choice
+              </div>
             </div>
           </div>
+
           <div className="flex flex-wrap items-center gap-4 font-sans text-[11px]">
             <div className="flex items-center gap-1.5">
               <Stars />
@@ -330,71 +424,136 @@ export const Home: React.FC = () => {
           </div>
         </div>
 
-        {/* Desktop hero visual */}
-        <div className="hidden md:flex w-[45%] h-full absolute right-0 top-0 items-center justify-center">
-          <div className="relative w-[500px] h-[500px] flex items-center justify-center">
-            {/* Concentric Design Rings representing a modern Plate Outline */}
-            <div className="absolute w-[460px] h-[460px] rounded-full border border-[#dc2626]/10" />
-            <div className="absolute w-[360px] h-[360px] rounded-full border border-[#dc2626]/8" />
-            <div className="absolute w-[280px] h-[280px] rounded-full border border-[#dc2626]/5" />
-            
-            {/* Big custom outline cooking pot/bowl matching the screenshot */}
-            <div className="relative z-10 flex flex-col items-center justify-center">
-              <svg width="220" height="220" viewBox="0 0 120 120" className="text-[#dc2626]/90 filter drop-shadow-md" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round">
-                {/* Steam top T-Shape */}
-                <path d="M60,20 L60,10" strokeWidth="5" />
-                <path d="M52,10 L68,10" strokeWidth="5" />
-                
-                {/* Trapezoid Lid */}
-                <path d="M40,36 L80,36" strokeWidth="4" />
-                <path d="M48,24 L72,24" strokeWidth="4" />
-                <path d="M48,24 L40,36" strokeWidth="4" />
-                <path d="M72,24 L80,36" strokeWidth="4" />
-                
-                {/* Pot Rim */}
-                <path d="M22,48 L98,48" strokeWidth="5.5" />
-                
-                {/* Semicircle Bowl base */}
-                <path d="M26,48 C26,85 94,85 94,48" strokeWidth="5.5" />
-              </svg>
+        {/* Animated Hero Slideshow */}
+        <div className="w-full md:w-[45%] z-10 px-4 md:px-0 mt-8 md:mt-0 flex items-center justify-center">
+          <div className="relative w-full max-w-[480px] h-[390px] md:h-[490px] rounded-[24px] overflow-hidden border border-obs3 bg-obs2 shadow-2xl flex flex-col justify-end">
+            {/* Background Image Carousel */}
+            <div className="absolute inset-0">
+              <AnimatePresence mode="wait">
+                <motion.img
+                  key={heroIndex}
+                  src={HERO_SLIDES[heroIndex].image}
+                  alt={HERO_SLIDES[heroIndex].name}
+                  referrerPolicy="no-referrer"
+                  initial={{ opacity: 0, scale: 1.05 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.95 }}
+                  transition={{ duration: 0.6, ease: "easeInOut" }}
+                  className="w-full h-full object-cover"
+                />
+              </AnimatePresence>
+              <div className="absolute inset-0 bg-gradient-to-t from-white via-transparent to-transparent pointer-events-none" />
             </div>
 
-            {/* Logo badge */}
-            <div className="absolute top-8 left-8 bg-white/90 backdrop-blur-md border border-gray-150 rounded-[8px] px-5 py-3.5 text-center shadow-[0_8px_30px_rgba(0,0,0,0.06)] z-20">
-              <div className="flex justify-center mb-1.5">
-                <Stars n={3} />
+            {/* Floating Badges */}
+            <div className="absolute top-4 left-4 z-20 flex gap-2">
+              <span className="bg-[#dc2626] text-white text-[9px] uppercase tracking-widest font-extrabold px-3 py-1 rounded-full border border-red-500/20 shadow-md">
+                {HERO_SLIDES[heroIndex].badge}
+              </span>
+            </div>
+
+            {/* Glassmorphic Active Item Card */}
+            <div className="relative z-20 m-4 bg-white/95 backdrop-blur-md border border-gray-200/60 p-4 rounded-[18px] shadow-xl">
+              <div className="flex justify-between items-start gap-2 mb-1">
+                <div>
+                  <span className="text-[10px] font-bold text-ochre uppercase tracking-wider">
+                    {HERO_SLIDES[heroIndex].cat}
+                  </span>
+                  <h3 className="font-serif text-base md:text-lg font-extrabold text-gray-900 leading-tight mt-0.5 flex items-center gap-1.5">
+                    <span>{HERO_SLIDES[heroIndex].emoji}</span> {HERO_SLIDES[heroIndex].name}
+                  </h3>
+                </div>
+                <div className="text-right shrink-0">
+                  <span className="text-[9px] text-gray-500 block uppercase tracking-wider">Bei kuanzia</span>
+                  <span className="font-serif font-extrabold text-ochre text-sm md:text-base">
+                    TZS {HERO_SLIDES[heroIndex].price.toLocaleString()}
+                  </span>
+                </div>
               </div>
-              <div className="font-serif text-[15px] text-[#111827] font-semibold tracking-wide italic">Good Choice</div>
-              <div className="font-sans text-[8px] text-gray-500 uppercase tracking-[0.25em] font-bold mt-0.5">Restaurant</div>
+
+              <p className="font-sans text-[11.5px] text-gray-600 leading-relaxed line-clamp-2 mb-3">
+                {HERO_SLIDES[heroIndex].desc}
+              </p>
+
+              <div className="flex items-center justify-between gap-3 pt-2 border-t border-gray-100">
+                {/* Thumbnails indicator */}
+                <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
+                  {HERO_SLIDES.map((slide, idx) => (
+                    <button
+                      key={idx}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setHeroIndex(idx);
+                      }}
+                      className={`w-7 h-7 rounded-full overflow-hidden border-2 shrink-0 transition-all cursor-pointer ${
+                        idx === heroIndex ? "border-ochre scale-110 shadow" : "border-transparent opacity-40 hover:opacity-100"
+                      }`}
+                    >
+                      <img src={slide.image} alt="" className="w-full h-full object-cover" />
+                    </button>
+                  ))}
+                </div>
+
+                <button
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    const targetItem = ALL_MENU.find((item) => item.id === HERO_SLIDES[heroIndex].id);
+                    if (targetItem) setDrawer(targetItem);
+                  }}
+                  className="px-4 py-2 bg-[#dc2626] hover:bg-red-700 active:scale-95 text-white font-sans text-[10px] font-extrabold uppercase tracking-widest rounded-btn transition-all shrink-0 cursor-pointer shadow-md"
+                >
+                  Agiza Sasa
+                </button>
+              </div>
             </div>
           </div>
-        </div>
-
-        {/* Mobile visual */}
-        <div className="md:hidden w-[130px] h-[130px] rounded-full border border-[#dc2626]/20 bg-white shadow-md flex items-center justify-center mx-auto mt-2 mb-8">
-          <svg width="64" height="64" viewBox="0 0 120 120" className="text-[#dc2626]" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M60,20 L60,10" strokeWidth="5" />
-            <path d="M52,10 L68,10" strokeWidth="5" />
-            <path d="M40,36 L80,36" strokeWidth="4.5" />
-            <path d="M48,24 L72,24" strokeWidth="4.5" />
-            <path d="M48,24 L40,36" strokeWidth="4.5" />
-            <path d="M72,24 L80,36" strokeWidth="4.5" />
-            <path d="M22,48 L98,48" strokeWidth="6" />
-            <path d="M26,48 C26,85 94,85 94,48" strokeWidth="6" />
-          </svg>
         </div>
       </section>
 
       {/* SERVICES STRIP */}
-      <div className="w-full bg-obs2 border-y border-obs3 overflow-x-auto no-scrollbar py-5">
-        <div className="flex w-max md:w-full md:justify-center divide-x divide-obs3">
+      {/* Mobile view with motion marquee (left to right) */}
+      <div className="w-full bg-obs4 border-y border-obs3 overflow-hidden py-5 md:hidden">
+        <motion.div
+          className="flex w-max divide-x divide-obs3"
+          animate={{ x: ["-50%", "0%"] }}
+          transition={{
+            repeat: Infinity,
+            ease: "linear",
+            duration: 10,
+          }}
+        >
+          {[
+            { t: "Dine-In", s: "Comfortable seating daily", ic: <IconDineIn size={28} cl="text-ochre shrink-0" /> },
+            { t: "Fast Delivery", s: "Order on WhatsApp", ic: <IconScooter size={28} cl="text-ochre shrink-0" /> },
+            { t: "Event Catering", s: "All event sizes", ic: <IconCatering size={28} cl="text-ochre shrink-0" /> },
+            { t: "Open Every Day", s: "7AM – 10PM always", ic: <IconClock size={28} cl="text-ochre shrink-0" /> },
+            // Duplicated set for seamless infinite scroll
+            { t: "Dine-In", s: "Comfortable seating daily", ic: <IconDineIn size={28} cl="text-ochre shrink-0" /> },
+            { t: "Fast Delivery", s: "Order on WhatsApp", ic: <IconScooter size={28} cl="text-ochre shrink-0" /> },
+            { t: "Event Catering", s: "All event sizes", ic: <IconCatering size={28} cl="text-ochre shrink-0" /> },
+            { t: "Open Every Day", s: "7AM – 10PM always", ic: <IconClock size={28} cl="text-ochre shrink-0" /> }
+          ].map((a, i) => (
+            <div key={i} className="flex items-center gap-3.5 px-6 shrink-0">
+              {a.ic}
+              <div>
+                <div className="font-sans font-bold text-[11px] text-ochre2 uppercase tracking-wide">{a.t}</div>
+                <div className="font-sans text-[10px] text-cream/35 uppercase tracking-widest">{a.s}</div>
+              </div>
+            </div>
+          ))}
+        </motion.div>
+      </div>
+
+      {/* Desktop view (static and centered) */}
+      <div className="w-full bg-obs4 border-y border-obs3 py-5 hidden md:block">
+        <div className="flex w-full justify-center divide-x divide-obs3">
           {[
             { t: "Dine-In", s: "Comfortable seating daily", ic: <IconDineIn size={28} cl="text-ochre shrink-0" /> },
             { t: "Fast Delivery", s: "Order on WhatsApp", ic: <IconScooter size={28} cl="text-ochre shrink-0" /> },
             { t: "Event Catering", s: "All event sizes", ic: <IconCatering size={28} cl="text-ochre shrink-0" /> },
             { t: "Open Every Day", s: "7AM – 10PM always", ic: <IconClock size={28} cl="text-ochre shrink-0" /> }
           ].map((a, i) => (
-            <div key={i} className="flex items-center gap-3.5 px-6 md:px-14 shrink-0">
+            <div key={i} className="flex items-center gap-3.5 px-14 shrink-0">
               {a.ic}
               <div>
                 <div className="font-sans font-bold text-[11px] text-ochre2 uppercase tracking-wide">{a.t}</div>
@@ -406,7 +565,7 @@ export const Home: React.FC = () => {
       </div>
 
       {/* PARTNERS MARQUEE */}
-      <div className="bg-obs2 border-b border-obs3 py-[18px] w-full">
+      <div className="bg-obs4 border-b border-obs3 py-[18px] w-full">
         <div className="text-center mb-3">
           <span className="font-sans text-[9px] font-700 text-terra/50 uppercase tracking-[0.22em]">
             Trusted by · Inaaminiwa na
@@ -464,63 +623,97 @@ export const Home: React.FC = () => {
                 <div
                   key={item.id}
                   onClick={() => setDrawer(item)}
-                  className="snap-center shrink-0 w-[285px] sm:w-[315px] lg:w-auto bg-white rounded-[24px] border border-gray-200/80 p-5 shadow-[0_4px_20px_rgba(0,0,0,0.02)] hover:shadow-[0_16px_40px_rgba(193,39,45,0.06)] hover:border-[#C1272D]/20 transition-all duration-350 relative flex flex-col justify-between h-[360px] group select-none cursor-pointer"
+                  className="snap-center shrink-0 w-[285px] sm:w-[315px] lg:w-auto bg-gray-900 rounded-[24px] border border-gray-800 p-5 shadow-[0_12px_30px_rgba(0,0,0,0.15)] hover:shadow-[0_20px_45px_rgba(193,39,45,0.12)] hover:border-[#C1272D]/40 transition-all duration-350 relative flex flex-col justify-between h-[380px] group overflow-hidden select-none cursor-pointer"
                 >
-                  {/* Top Badges / Row */}
-                  <div className="flex justify-between items-center w-full mb-4">
-                    <span className="bg-white border border-[#C1272D]/30 text-[#C1272D] text-[9px] font-extrabold uppercase tracking-widest px-2.5 py-0.5 rounded-full select-none">
-                      {badgeText}
-                    </span>
-                    <span className="text-[10px] font-bold text-gray-400 font-sans flex items-center gap-1">
-                      🕒 {item.time}m
-                    </span>
-                  </div>
-
-                  {/* Icon Representation */}
-                  <div className="flex-1 flex flex-col justify-center items-start">
-                    <div className="w-18 h-18 rounded-full bg-[#FAF7F2] flex items-center justify-center text-[#111827] mb-4 group-hover:scale-105 group-hover:bg-[#C1272D]/5 group-hover:text-[#C1272D] transition-all duration-300">
-                      <DishLineIcon id={item.id} className="w-11 h-11" />
+                  {/* Full Background Image or Video with readable overlay */}
+                  {item.videoUrl ? (
+                    <div className="absolute inset-0 z-0">
+                      <SafeVideo
+                        src={item.videoUrl}
+                        autoPlay
+                        muted
+                        loop
+                        playsInline
+                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                        onTimeUpdate={(e) => {
+                          if (e.currentTarget.currentTime >= 3) {
+                            e.currentTarget.currentTime = 0;
+                          }
+                        }}
+                      />
+                      {/* Dark overlay with dynamic gradient for absolute readability of text */}
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/75 to-black/40" />
                     </div>
+                  ) : item.image ? (
+                    <div className="absolute inset-0 z-0">
+                      <img
+                        src={item.image}
+                        alt={item.name}
+                        referrerPolicy="no-referrer"
+                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                      />
+                      {/* Dark overlay with dynamic gradient for absolute readability of text */}
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/75 to-black/40" />
+                    </div>
+                  ) : (
+                    <div className="absolute inset-0 z-0 bg-gradient-to-br from-gray-950 via-gray-900 to-gray-950">
+                      <div className="absolute inset-0 bg-radial-gradient from-transparent to-black/80" />
+                    </div>
+                  )}
 
-                    {/* Metadata, Name & Short Desc */}
-                    <span className="text-[10px] font-extrabold uppercase tracking-[0.15em] text-gray-400 mb-1 block font-sans">
-                      {item.cat}
-                    </span>
-                    <h3 className="font-serif text-[18px] font-extrabold text-[#111827] group-hover:text-[#C1272D] transition-colors leading-tight line-clamp-1">
-                      {item.name}
-                    </h3>
-                    <p className="text-[12px] text-gray-500 leading-relaxed font-sans line-clamp-2 mt-1 pr-4">
-                      {item.desc}
-                    </p>
-                  </div>
-
-                  {/* Bottom Price & Add to Cart Column */}
-                  <div className="flex items-center justify-between pt-4 mt-4 border-t border-gray-100">
-                    <div className="flex flex-col">
-                      <span className="text-[8px] font-bold text-gray-400 uppercase tracking-widest">BEI YETU</span>
-                      <span className="font-mono text-[14.5px] font-extrabold text-[#C1272D] tabular-nums tracking-tight">
-                        TZS {item.price.toLocaleString()}
+                  {/* Foreground Content */}
+                  <div className="relative z-10 flex flex-col justify-between h-full w-full">
+                    {/* Top Badges / Row */}
+                    <div className="flex justify-between items-center w-full mb-4">
+                      <span className="bg-[#C1272D] text-white text-[9px] font-black uppercase tracking-widest px-3 py-1 rounded-full select-none shadow-sm">
+                        {badgeText}
+                      </span>
+                      <span className="text-[10px] font-bold text-white/90 bg-black/40 backdrop-blur-xs px-2.5 py-1 rounded-full font-sans flex items-center gap-1 shadow-sm">
+                        🕒 {item.time}m
                       </span>
                     </div>
 
-                    <button
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        addToCart(item);
-                      }}
-                      className={`w-9 h-9 rounded-full flex items-center justify-center transition-all duration-200 shadow-md ${
-                        qtyInCart > 0
-                          ? "bg-[#10b981] text-white shadow-[#10b981]/20 scale-105"
-                          : "bg-[#C1272D] text-white shadow-[#C1272D]/10 hover:bg-[#b91c1c] hover:scale-105 active:scale-95"
-                      }`}
-                      title="Ongeza Kwenye Toroli"
-                    >
-                      {qtyInCart > 0 ? (
-                        <span className="text-xs font-sans font-bold">{qtyInCart}</span>
-                      ) : (
-                        <span className="text-sm font-bold">+</span>
-                      )}
-                    </button>
+                    {/* Mid Text Info */}
+                    <div className="flex-1 flex flex-col justify-end items-start mb-2">
+                      <span className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-amber-400 mb-1 block font-sans drop-shadow-xs">
+                        {item.cat}
+                      </span>
+                      <h3 className="font-serif text-[19px] font-black text-white group-hover:text-amber-300 transition-colors leading-tight line-clamp-1 drop-shadow-md">
+                        {item.name}
+                      </h3>
+                      <p className="text-[12.5px] text-gray-200/95 leading-relaxed font-sans line-clamp-2 mt-1.5 pr-2 drop-shadow-sm font-light">
+                        {item.desc}
+                      </p>
+                    </div>
+
+                    {/* Bottom Price & Add to Cart Column */}
+                    <div className="flex items-center justify-between pt-3.5 mt-3 border-t border-white/15">
+                      <div className="flex flex-col">
+                        <span className="text-[8px] font-bold text-white/50 uppercase tracking-widest">BEI YETU</span>
+                        <span className="font-mono text-[15.5px] font-black text-amber-400 tabular-nums tracking-tight">
+                          TZS {item.price.toLocaleString()}
+                        </span>
+                      </div>
+
+                      <button
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          addToCart(item);
+                        }}
+                        className={`w-9.5 h-9.5 rounded-full flex items-center justify-center transition-all duration-200 shadow-md ${
+                          qtyInCart > 0
+                            ? "bg-[#10b981] text-white shadow-[#10b981]/25 scale-105"
+                            : "bg-[#C1272D] text-white shadow-[#C1272D]/20 hover:bg-[#b91c1c] hover:scale-105 active:scale-95"
+                        }`}
+                        title="Ongeza Kwenye Toroli"
+                      >
+                        {qtyInCart > 0 ? (
+                          <span className="text-xs font-sans font-bold">{qtyInCart}</span>
+                        ) : (
+                          <span className="text-sm font-bold">+</span>
+                        )}
+                      </button>
+                    </div>
                   </div>
                 </div>
               );
@@ -548,82 +741,159 @@ export const Home: React.FC = () => {
       {/* HOW TO ORDER */}
       <section className="bg-obs py-16 md:py-24 px-4 md:px-12 border-t border-obs3">
         <div className="max-w-[1200px] mx-auto">
-          <div className="text-center mb-12">
-            <span className="font-sans text-terra text-[11px] font-bold tracking-[0.2em] uppercase block mb-2">
-              Haraka na Rahisi
+          <div className="text-center mb-16">
+            <span className="font-sans text-teal text-[11.5px] font-bold tracking-[0.08em] uppercase bg-teal/8 px-3.5 py-1.5 rounded-full inline-block mb-3">
+              Simple & Fast
             </span>
-            <h2 className="font-serif text-[32px] md:text-[44px] text-cream">
-              How to <span className="italic text-ochre">Order</span>
+            <h2 className="font-serif text-[32px] md:text-[46px] font-semibold text-cream tracking-tight">
+              How to <span className="italic text-ochre font-normal">Order</span>
             </h2>
           </div>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
+
+          <div className="relative grid grid-cols-1 md:grid-cols-4 gap-7 mb-14">
+            {/* Dashed connector line for desktop */}
+            <div className="hidden md:block absolute top-[52px] left-[12.5%] right-[12.5%] h-0 border-t-[1.5px] border-dashed border-[#E7CBA6] z-0 pointer-events-none" />
+
             {[
               {
                 n: "01",
-                icon: "📱",
                 t: "Piga Simu / WhatsApp",
-                d: "Send us a message on WhatsApp or call 0714 747 693 to place your order."
+                d: "Send us a message on WhatsApp or call 0714 747 693 to place your order.",
+                icon: (
+                  <svg className="w-[26px] h-[26px]" viewBox="0 0 24 24" fill="none" stroke="#C1272D" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M20.5 3.5A11 11 0 0 0 3.7 17.4L2 22l4.7-1.6A11 11 0 1 0 20.5 3.5z" />
+                  </svg>
+                )
               },
               {
                 n: "02",
-                icon: "🍽️",
                 t: "Chagua Chakula",
-                d: "Tell us what you'd like from the menu — we'll confirm availability and price."
+                d: "Tell us what you'd like from the menu — we'll confirm availability and price.",
+                icon: (
+                  <svg className="w-[26px] h-[26px]" viewBox="0 0 24 24" fill="none" stroke="#C1272D" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M4 6h16M4 6l2 12a2 2 0 0 0 2 1.6h8a2 2 0 0 0 2-1.6L20 6M9 10v6M15 10v6" />
+                  </svg>
+                )
               },
               {
                 n: "03",
-                icon: "💳",
                 t: "Lipa na Lipa",
-                d: "Pay on delivery (cash), M-Pesa, or confirm your dine-in reservation."
+                d: "Pay on delivery (cash), M-Pesa, or confirm your dine-in reservation.",
+                icon: (
+                  <svg className="w-[26px] h-[26px]" viewBox="0 0 24 24" fill="none" stroke="#C1272D" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                    <rect x="3" y="6" width="18" height="13" rx="2" />
+                    <path d="M3 10h18M7 15h4" />
+                  </svg>
+                )
               },
               {
                 n: "04",
-                icon: "🚗",
                 t: "Pokea au Kuja",
-                d: "We deliver to Mbeya City or you can dine in. Catering requires 24hr notice."
+                d: "We deliver to Mbeya City or you can dine in. Catering requires 24hr notice.",
+                icon: (
+                  <svg className="w-[26px] h-[26px]" viewBox="0 0 24 24" fill="none" stroke="#C1272D" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M3 12l1.5-5A2 2 0 0 1 6.4 5.5h11.2A2 2 0 0 1 19.5 7L21 12" />
+                    <rect x="3" y="12" width="18" height="6" rx="1.5" />
+                    <circle cx="7.5" cy="18.5" r="1.5" />
+                    <circle cx="16.5" cy="18.5" r="1.5" />
+                  </svg>
+                )
               }
             ].map((s, i) => (
-              <div key={i} className="relative">
-                <div className="mb-4">
-                  <CustomIcon symbol={s.icon} size={36} cl="text-ochre" />
+              <div key={i} className="relative z-10 bg-white border border-obs3 rounded-[20px] p-[30px_24px_28px] shadow-[0_16px_32px_-20px_rgba(33,21,9,0.18)] flex flex-col h-full text-left">
+                <div className="flex items-center gap-3.5 mb-[22px]">
+                  <div className="w-11 h-11 rounded-full bg-obs border-[1.5px] border-dashed border-teal flex items-center justify-center shrink-0">
+                    <span className="font-serif font-semibold italic text-teal text-base">{s.n}</span>
+                  </div>
+                  <div className="flex items-center justify-center text-ochre shrink-0">
+                    {s.icon}
+                  </div>
                 </div>
-                <div className="font-sans text-[10px] text-ochre font-bold mb-1">{s.n}</div>
-                <h3 className="font-serif text-[18px] text-cream mb-2">{s.t}</h3>
-                <p className="font-sans text-[12px] text-cream/45 leading-relaxed">{s.d}</p>
+                <h3 className="font-serif text-[19px] font-semibold text-cream mb-2 leading-tight">{s.t}</h3>
+                <p className="font-sans text-[13.5px] text-cream2 leading-relaxed font-light">{s.d}</p>
               </div>
             ))}
           </div>
-          <div className="mt-12 text-center">
+
+          <div className="flex justify-center">
             <StatefulButton
               onClick={triggerOrder}
               loadingText="Inajiandaa..."
               successText="Tayari!"
-              className="inline-flex items-center gap-2 h-[52px] px-8 bg-[#25d366] text-white rounded-btn font-sans text-[12px] font-bold uppercase tracking-wider hover:bg-[#22c35e] transition-all shadow-lg select-none"
+              className="inline-flex items-center justify-center gap-2.5 bg-teal2 text-white border-none py-[18px] px-[34px] rounded-[14px] font-sans font-bold text-[15.5px] cursor-pointer shadow-[0_14px_28px_-10px_rgba(35,57,42,0.5)] transition-all hover:bg-teal w-full sm:w-auto"
             >
-              <IconWA size={18} /> Order Now on WhatsApp
+              <IconWA size={20} /> Order Now on WhatsApp
             </StatefulButton>
           </div>
         </div>
       </section>
 
-      {/* STATS STRIP */}
-      <section className="bg-obs2 py-14 border-y border-obs3 overflow-hidden">
-        <div className="flex md:grid md:grid-cols-4 w-max md:w-full overflow-x-auto no-scrollbar divide-x divide-obs3 max-w-[1200px] mx-auto px-4 md:px-0">
-          {[
-            { ic: "👥", t: "Happy Customers", v: "2,500+", s: "Instagram community" },
-            { ic: "📸", t: "Food Posts", v: "850+", s: "Active since day one" },
-            { ic: "🌟", t: "Google Rating", v: "4.8★", s: "Chakula ni kitamu sana" },
-            { ic: "📅", t: "Open Daily", v: "7 days", s: "Mon to Sun, always" }
-          ].map((s, i) => (
-            <div key={i} className="px-8 md:px-10 shrink-0 text-center md:text-left">
-              <div className="mb-4 flex justify-center md:justify-start">
-                <CustomIcon symbol={s.ic} size={36} cl="text-ochre" />
+      {/* STATS BAND */}
+      <section className="bg-gradient-to-br from-[#E7CBA6] to-[#F3E6D3] py-16 border-y border-obs3 overflow-hidden">
+        <div className="max-w-[1200px] mx-auto px-4 md:px-12">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+            {[
+              {
+                icon: (
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#C1272D" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" className="w-[19px] h-[19px]">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                    <circle cx="9" cy="7" r="4" />
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+                  </svg>
+                ),
+                lbl: "Happy Customers",
+                val: "2,500+",
+                sub: "Instagram community"
+              },
+              {
+                icon: (
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#C1272D" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" className="w-[19px] h-[19px]">
+                    <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+                    <circle cx="12" cy="13" r="4" />
+                  </svg>
+                ),
+                lbl: "Food Posts",
+                val: "850+",
+                sub: "Active since day one"
+              },
+              {
+                icon: (
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#C1272D" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" className="w-[19px] h-[19px]">
+                    <path d="M12 2l2.9 6.9L22 9.2l-5.5 4.8 1.7 7-6.2-3.9-6.2 3.9 1.7-7L2 9.2l7.1-.3z" />
+                  </svg>
+                ),
+                lbl: "Google Rating",
+                val: "4.8",
+                sub: "From 300+ reviews"
+              },
+              {
+                icon: (
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#C1272D" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" className="w-[19px] h-[19px]">
+                    <rect x="3" y="4" width="18" height="18" rx="2" />
+                    <path d="M16 2v4M8 2v4M3 10h18" />
+                  </svg>
+                ),
+                lbl: "Open Daily",
+                val: "7 days",
+                sub: "Mon to Sun, always"
+              }
+            ].map((s, i) => (
+              <div key={i} className="bg-white rounded-[18px] p-7 shadow-[0_16px_30px_-18px_rgba(33,21,9,0.2)] flex flex-col text-left">
+                <div className="w-[38px] h-[38px] rounded-[10px] bg-[#C1272D]/10 flex items-center justify-center mb-4.5">
+                  {s.icon}
+                </div>
+                <div className="font-mono text-[10.5px] font-bold tracking-[0.07em] uppercase text-ochre2 mb-2">
+                  {s.lbl}
+                </div>
+                <div className="font-serif font-semibold text-[36px] tracking-tight text-cream mb-1 leading-none">
+                  {s.val}
+                </div>
+                <div className="text-[12.5px] text-cream2 font-light">
+                  {s.sub}
+                </div>
               </div>
-              <div className="font-sans text-[10px] font-bold text-ochre uppercase tracking-widest mb-1">{s.t}</div>
-              <div className="font-serif text-[36px] text-cream leading-none mb-1">{s.v}</div>
-              <div className="font-sans text-[11px] text-cream/40">{s.s}</div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </section>
 
@@ -633,7 +903,7 @@ export const Home: React.FC = () => {
       </section>
 
       {/* CATERING PROMO */}
-      <section className="bg-obs2 border-t border-obs3 py-16 px-4 md:px-12">
+      <section className="bg-obs4 border-t border-obs3 py-16 px-4 md:px-12">
         <div className="max-w-[1200px] mx-auto flex flex-col md:flex-row items-center gap-10">
           <div className="flex-1">
             <span className="font-sans text-terra text-[11px] font-bold tracking-[0.2em] uppercase block mb-3">
@@ -663,20 +933,22 @@ export const Home: React.FC = () => {
           </div>
           <div className="grid grid-cols-2 gap-3 shrink-0 w-full md:w-auto">
             {[
-              { ic: "🎉", t: "Weddings", d: "Up to 1,000 guests" },
-              { ic: "🏢", t: "Corporate", d: "Business events" },
-              { ic: "🕌", t: "Ramadan Iftari", d: "Community events" },
-              { ic: "👨‍👩‍👧‍👦", t: "Family Events", d: "Any size gathering" }
+              { ic: "🎉", t: "Weddings", d: "Up to 1,000 guests", cat: "weddings" },
+              { ic: "🏢", t: "Corporate", d: "Business events", cat: "corporate" },
+              { ic: "🕌", t: "Ramadan Iftari", d: "Community events", cat: "ramadan" },
+              { ic: "👨‍👩‍👧‍👦", t: "Family Events", d: "Any size gathering", cat: "family" }
             ].map((s, i) => (
               <div
                 key={i}
-                className="bg-obs border border-obs3 rounded-[14px] p-4 flex flex-col items-center text-center hover:border-ochre/40 transition-colors"
+                onClick={() => navigate(`/gallery?category=${s.cat}`)}
+                className="bg-obs border border-obs3 rounded-[14px] p-4 flex flex-col items-center text-center hover:border-ochre/60 hover:bg-obs2/60 cursor-pointer transition-all duration-300 transform hover:-translate-y-1 hover:shadow-xl active:scale-95 group select-none"
+                title={`Tazama picha na video za ${s.t}`}
               >
-                <div className="mb-2">
-                  <CustomIcon symbol={s.ic} size={32} cl="text-ochre" />
+                <div className="mb-2 group-hover:scale-110 transition-transform duration-300">
+                  <CustomIcon symbol={s.ic} size={32} cl="text-ochre group-hover:text-ochre2" />
                 </div>
-                <div className="font-sans text-[12px] font-bold text-cream">{s.t}</div>
-                <div className="font-sans text-[10px] text-cream/40 mt-0.5">{s.d}</div>
+                <div className="font-sans text-[12px] font-bold text-cream group-hover:text-ochre transition-colors">{s.t}</div>
+                <div className="font-sans text-[10px] text-cream/40 mt-0.5 group-hover:text-cream/50 transition-colors">{s.d}</div>
               </div>
             ))}
           </div>

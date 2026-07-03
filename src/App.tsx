@@ -8,6 +8,7 @@ import { Catering } from "./pages/Catering";
 import { Gallery } from "./pages/Gallery";
 import { Contact } from "./pages/Contact";
 import { OrderTracking } from "./pages/OrderTracking";
+import { CartPage } from "./pages/Cart";
 import { CustomIcon } from "./components/Icons";
 
 const AppContent: React.FC = () => {
@@ -37,6 +38,7 @@ const AppContent: React.FC = () => {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/menu" element={<MenuPage />} />
+        <Route path="/cart" element={<CartPage />} />
         <Route path="/catering" element={<Catering />} />
         <Route path="/gallery" element={<Gallery />} />
         <Route path="/contact" element={<Contact />} />

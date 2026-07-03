@@ -23,7 +23,7 @@ export const Contact: React.FC = () => {
 
   return (
     <div className="pt-[64px] pb-[80px] md:pb-0 min-h-screen bg-obs animate-[fadeIn_0.4s_ease-out]">
-      <div className="bg-obs2 border-b border-obs3 py-14 md:py-20 px-4 md:px-12 text-center hero-pattern relative overflow-hidden">
+      <div className="bg-obs4 border-b border-obs3 py-14 md:py-20 px-4 md:px-12 text-center hero-pattern relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-b from-teal/5 to-transparent pointer-events-none" />
         <span className="font-sans text-terra text-[11px] font-bold tracking-[0.2em] uppercase block mb-3">
           Wasiliana Nasi

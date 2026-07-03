@@ -50,19 +50,27 @@ export const TopNav: React.FC = () => {
     <>
       <nav
         className={`h-[64px] fixed top-0 left-0 w-full z-40 flex items-center justify-between px-4 md:px-12 transition-all duration-300 ${
-          scrolled ? "bg-white/95 backdrop-blur-md border-b border-gray-100 shadow-sm" : "bg-white border-b border-gray-100"
+          scrolled ? "bg-obs/95 backdrop-blur-md border-b border-obs3 shadow-sm" : "bg-obs border-b border-obs3"
         }`}
       >
         <div className="md:hidden">
-          <button onClick={() => setMenuOpen((o) => !o)} className="text-[#111827]/70 hover:text-[#111827]">
+          <button onClick={() => setMenuOpen((o) => !o)} className="text-cream/70 hover:text-cream">
             {menuOpen ? <IconX size={22} /> : <IconMenu size={22} />}
           </button>
         </div>
         <Link
           to="/"
-          className="font-serif text-[22px] font-light text-[#111827] absolute left-1/2 -translate-x-1/2 md:static md:translate-x-0 whitespace-nowrap"
+          className="flex items-center gap-2.5 absolute left-1/2 -translate-x-1/2 md:static md:translate-x-0 whitespace-nowrap group"
         >
-          Good <span className="text-[#dc2626] font-normal italic">Choice</span>
+          <img
+            src="https://lh3.googleusercontent.com/d/1r8Oa2VpCqga4pSnveUou3fD4itjEJB4m"
+            alt="Good Choice"
+            className="h-9 w-9 object-contain rounded-full bg-white p-0.5 shadow-sm transition-transform duration-300 group-hover:scale-110"
+            referrerPolicy="no-referrer"
+          />
+          <span className="font-serif text-[20px] font-semibold text-cream">
+            Good <span className="text-ochre font-normal italic">Choice</span>
+          </span>
         </Link>
         <div className="hidden md:flex items-center gap-8 absolute left-1/2 -translate-x-1/2">
           {links.map((l) => (
@@ -70,7 +78,7 @@ export const TopNav: React.FC = () => {
               key={l.to}
               to={l.to}
               className={`font-sans text-[11px] tracking-[0.12em] uppercase transition-colors ${
-                loc.pathname === l.to ? "text-[#dc2626] font-bold" : "text-gray-500 hover:text-[#111827] font-medium"
+                loc.pathname === l.to ? "text-ochre font-bold" : "text-cream2 hover:text-cream font-medium"
               }`}
             >
               {l.label}
@@ -79,10 +87,10 @@ export const TopNav: React.FC = () => {
         </div>
         <div className="flex items-center gap-4">
           <NotificationBell />
-          <div className="relative cursor-pointer text-gray-500 hover:text-[#111827]" onClick={() => navigate("/menu")}>
+          <div className="relative cursor-pointer text-cream2 hover:text-cream" onClick={() => navigate("/cart")}>
             <IconCart size={20} />
             {cartCount > 0 && (
-              <span className="absolute -top-2 -right-2 bg-[#dc2626] text-white w-[18px] h-[18px] rounded-full text-[10px] font-bold flex items-center justify-center">
+              <span className="absolute -top-2 -right-2 bg-ochre text-white w-[18px] h-[18px] rounded-full text-[10px] font-bold flex items-center justify-center">
                 {cartCount}
               </span>
             )}
@@ -91,7 +99,7 @@ export const TopNav: React.FC = () => {
             href="https://wa.me/message/OXKTOKYS2L7NC1"
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden md:inline-flex items-center gap-1.5 bg-[#10b981] text-white py-[9px] px-[16px] rounded-[4px] font-sans text-[11px] font-bold uppercase tracking-wider hover:bg-[#059669] transition-colors"
+            className="hidden md:inline-flex items-center gap-1.5 bg-teal text-white py-[9px] px-[16px] rounded-[12px] font-sans text-[11px] font-bold uppercase tracking-wider hover:bg-teal2 transition-colors shadow-sm"
           >
             <IconWA size={14} />
             Order Now
@@ -148,12 +156,22 @@ export const Footer: React.FC = () => (
     <div className="max-w-[1200px] mx-auto grid grid-cols-2 md:grid-cols-4 gap-10 mb-12">
       <div className="col-span-2 md:col-span-1">
         <div className="mb-3">
-          <div className="mb-2">
-            <Stars n={3} />
+          <div className="flex items-center gap-3 mb-2.5">
+            <img
+              src="https://lh3.googleusercontent.com/d/1r8Oa2VpCqga4pSnveUou3fD4itjEJB4m"
+              alt="Good Choice"
+              className="h-10 w-10 object-contain rounded-full bg-white p-0.5 shadow-md"
+              referrerPolicy="no-referrer"
+            />
+            <div>
+              <div className="mb-1">
+                <Stars n={3} />
+              </div>
+              <h3 className="font-serif text-[24px] font-semibold text-cream leading-none">
+                Good <span className="text-ochre italic">Choice</span>
+              </h3>
+            </div>
           </div>
-          <h3 className="font-serif text-[28px] font-light text-cream">
-            Good <span className="text-ochre italic">Choice</span>
-          </h3>
           <p className="font-sans text-[11px] text-terra uppercase tracking-widest font-bold">Restaurant & Catering</p>
         </div>
         <p className="font-sans text-[12px] text-cream/50 leading-relaxed max-w-[220px] mt-3">

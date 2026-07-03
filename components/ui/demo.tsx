@@ -10,64 +10,52 @@ export function DemoOne() {
 
 const testimonials = [
   {
-    text: "Chakula ni kitamu sana! Good Choice ndio mahali pekee Mbeya ambako Pilau Pambe ni halisi — ladha ya nyumbani kabisa. Sijawahi kukata tamaa nao!",
-    image: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=150&h=150&q=80",
-    name: "Amina Mwanza",
-    role: "Regular Customer",
+    name: "sakinalyoka_",
+    role: "Instagram Review",
+    screenshot: "https://lh3.googleusercontent.com/d/1bU4CZ-ztDfQjrwXHEEC8kLrxgjAhQyW0",
+    text: "Hamna kubahatisha kabisa! Kila siku pishi lao lipo katika ubora wa hali ya juu na huduma safi.",
+    summary: "Anasifu huduma yao akisema huwa hawabahatishi kabisa (kazi yao au chakula chao ni cha uhakika siku zote)."
   },
   {
-    text: "Their Kisinia platters are massive and perfect for the whole family. We ordered the mixed meat combo and everyone was completely satisfied!",
-    image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&h=150&q=80",
-    name: "Adrian Yates",
-    role: "Culinary Advisor",
+    name: "janelimwata",
+    role: "Instagram Review",
+    screenshot: "https://lh3.googleusercontent.com/d/1efFm2FnVmpTkN-Upuz5PVTG02IuBDWG_",
+    text: "Chakula kitamu sana (10/10) na pilipili yao imetulia kabisa! Tumeridhika sana.",
+    summary: "Mteja amesifu sana chakula kutoka Good Choice na kukipa alama ya 10/10, akisema kuwa pilipili iliwaridhisha sana."
   },
   {
-    text: "They catered our corporate event of 200+ guests in Mbeya effortlessly. The food arrived hot, on time, and every single dish was exceptionally delicious!",
-    image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&h=150&q=80",
-    name: "Fatuma Kombo",
-    role: "Event Coordinator",
+    name: "kipingu.azi",
+    role: "Instagram Review",
+    screenshot: "https://lh3.googleusercontent.com/d/1zSRpQizD5Ty-K2cWSFJzHFnvDcfpEzkh",
+    text: "Chakula cha Good Choice ni cha kiwango cha juu sana. Hakika ni chaguo sahihi!",
+    summary: "Anasifu chakula cha Good Choice kuwa cha kiwango cha juu sana."
   },
   {
-    text: "Best Biryani in town, hands down! The spices are perfectly balanced and the portions are incredibly generous. Good Choice never disappoints!",
-    image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=150&h=150&q=80",
-    name: "John Temu",
-    role: "Local Guide",
+    name: "sakinalyoka_",
+    role: "Mteja Aliyethibitishwa",
+    screenshot: "https://lh3.googleusercontent.com/d/1BU9D_KMzzZdDl76W7ZzRCWCan9PCBYIL",
+    text: "Hawabahatishi hata siku moja! Ubora na ladha ya chakula vipo vile vile kila wakati.",
+    summary: "Anasifu kuwa Good Choice Restaurant huwa hawabahatishi kabisa katika huduma au chakula chao, wakionyesha ubora wa hali ya juu kila wakati."
   },
   {
-    text: "Huduma yao ya wateja ni ya mfano wa kuigwa. Kadi ya menu ina chaguo nyingi, na kila kitu tulichonunua kilikuwa kipya na kitamu sana.",
-    image: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=150&h=150&q=80",
-    name: "Grace Shayo",
-    role: "Dine-in Guest",
+    name: "nasra_house_of_fashion_backup",
+    role: "Instagram Comment",
+    screenshot: "https://lh3.googleusercontent.com/d/1f2l7UGkK9XQoSPKx1HN__vy4VFqgT7L6",
+    text: "Hongereni sana kwa kazi nzuri na kufanya vizuri kila siku. Mko vizuri!",
+    summary: "Amewapongeza sana kwa kazi nzuri na kufanya vizuri sana."
   },
   {
-    text: "The absolute responsiveness of the team on WhatsApp makes ordering lunch so simple. Highly recommended for daily office deliveries.",
-    image: "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=150&h=150&q=80",
-    name: "David Massawe",
-    role: "Business Executive",
-  },
-  {
-    text: "Kila nikiwa na pishi la sherehe au ndugu zikitembelea, agizo langu la kwanza ni Pilau Pambe la Good Choice. Ni safi na lina viungo vya asili.",
-    image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&h=150&q=80",
-    name: "Zuwena Juma",
-    role: "Family Organizer",
-  },
-  {
-    text: "A wonderful dining spot in Mbeya with high hygiene standard, great aesthetics, and incredibly fast service. Try their beef skewers and pilau!",
-    image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=150&h=150&q=80",
-    name: "Michael Mwamba",
-    role: "Mbeya Tour Guide",
-  },
-  {
-    text: "Excellent experience each and every time. The staff is polite, and they genuinely care about food quality. The best restaurant choice in the region.",
-    image: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=150&h=150&q=80",
-    name: "Sana Sheikh",
-    role: "Food Blogger",
-  },
+    name: "sr_collections_tz",
+    role: "Instagram Review",
+    screenshot: "https://lh3.googleusercontent.com/d/1MXSPXmUy779pLjEZIo_Wi_ykgF2Yc9oK",
+    text: "Chakula kitamu sana na chenye ladha ya kipekee ya Mbeya. Safi mno!",
+    summary: "Anasifu chakula cha Good Choice Restaurant kuwa ni kitamu sana na chenye ladha nzuri."
+  }
 ];
 
-const firstColumn = testimonials.slice(0, 3);
-const secondColumn = testimonials.slice(3, 6);
-const thirdColumn = testimonials.slice(6, 9);
+const firstColumn = [testimonials[0], testimonials[1]];
+const secondColumn = [testimonials[2], testimonials[3]];
+const thirdColumn = [testimonials[4], testimonials[5]];
 
 export const Testimonials = () => {
   return (

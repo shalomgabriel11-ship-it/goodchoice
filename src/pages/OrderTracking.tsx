@@ -50,7 +50,7 @@ export const OrderTracking: React.FC = () => {
   return (
     <div className="pt-[64px] pb-[80px] md:pb-0 min-h-screen bg-obs text-cream animate-[fadeIn_0.5s_ease-out]">
       {/* Header section */}
-      <div className="bg-obs2 border-b border-obs3 py-10 px-4 md:px-12 text-center">
+      <div className="bg-obs4 border-b border-obs3 py-10 px-4 md:px-12 text-center">
         <span className="font-sans text-teal text-[11px] font-bold tracking-[0.2em] uppercase flex items-center justify-center gap-1.5 mb-2">
           <span className="w-1.5 h-1.5 bg-teal rounded-full animate-pulse" />
           Live Order Status

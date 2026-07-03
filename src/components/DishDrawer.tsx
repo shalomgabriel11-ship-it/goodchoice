@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { MenuItem } from "../types";
 import { useCart } from "../context/CartContext";
 import { CustomIcon, IconClock, IconMinus, IconPlus, IconCheck } from "./Icons";
+import { SafeVideo } from "./SafeVideo";
 
 interface DishDrawerProps {
   item: MenuItem | null;
@@ -45,8 +46,28 @@ export const DishDrawer: React.FC<DishDrawerProps> = ({ item, onClose }) => {
             <h2 className="font-serif text-[26px] text-cream leading-tight">{item.name}</h2>
             <p className="font-sans text-[12px] text-cream/50 mt-0.5">{item.cat}</p>
           </div>
-          <div className="w-[72px] h-[72px] rounded-[16px] food-gradient flex items-center justify-center shrink-0 border border-obs3 shadow">
-            <CustomIcon symbol={item.emoji} size={36} cl="text-ochre" />
+          <div className="w-[72px] h-[72px] rounded-[16px] overflow-hidden shrink-0 border border-obs3 shadow relative bg-obs3/40 flex items-center justify-center">
+            {item.videoUrl ? (
+              <SafeVideo
+                src={item.videoUrl}
+                autoPlay
+                muted
+                loop
+                playsInline
+                className="w-full h-full object-cover"
+                onTimeUpdate={(e) => {
+                  if (e.currentTarget.currentTime >= 3) {
+                    e.currentTarget.currentTime = 0;
+                  }
+                }}
+              />
+            ) : item.image ? (
+              <img src={item.image} alt={item.name} referrerPolicy="no-referrer" className="w-full h-full object-cover" />
+            ) : (
+              <div className="w-full h-full food-gradient flex items-center justify-center">
+                <CustomIcon symbol={item.emoji} size={36} cl="text-ochre" />
+              </div>
+            )}
           </div>
         </div>
 

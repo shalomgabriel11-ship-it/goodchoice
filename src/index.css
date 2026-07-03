@@ -2,17 +2,17 @@
 @import "tailwindcss";
 
 @theme {
-  --color-obs: #ffffff;
-  --color-obs2: #f9f9f9;
-  --color-obs3: #e5e5e5;
-  --color-obs4: #f3f4f6;
-  --color-cream: #111827;
-  --color-cream2: #4b5563;
-  --color-ochre: #dc2626;
-  --color-ochre2: #b91c1c;
-  --color-terra: #991b1b;
-  --color-teal: #10b981;
-  --color-teal2: #059669;
+  --color-obs: #FBF3E7;
+  --color-obs2: #ffffff;
+  --color-obs3: rgba(33, 21, 9, 0.12);
+  --color-obs4: #F3E6D3;
+  --color-cream: #211509;
+  --color-cream2: #4a3a2c;
+  --color-ochre: #C1272D;
+  --color-ochre2: #9C1F24;
+  --color-terra: #9C1F24;
+  --color-teal: #2F4B37;
+  --color-teal2: #23392A;
 
   --color-primary: var(--color-cream);
   --color-primary-foreground: var(--color-obs);
@@ -39,8 +39,8 @@
 
 /* Base Body settings */
 body {
-  background-color: #ffffff;
-  color: #111827;
+  background-color: var(--color-obs);
+  color: var(--color-cream);
   font-family: "Inter", system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
@@ -110,8 +110,13 @@ body {
 }
 .marquee-track { 
   display: flex; 
-  animation: marquee-scroll 28s linear infinite; 
+  animation: marquee-scroll 12s linear infinite; 
   will-change: transform; 
+}
+@media (max-width: 768px) {
+  .marquee-track {
+    animation-duration: 7s;
+  }
 }
 .marquee-track:hover { 
   animation-play-state: paused; 

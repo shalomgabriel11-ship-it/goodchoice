@@ -11,8 +11,10 @@ import {
   Phone, 
   Briefcase, 
   BookOpen,
-  Sparkles
+  Sparkles,
+  ShoppingCart
 } from "lucide-react";
+import { useCart } from "../../src/context/CartContext";
 
 export interface DockItem {
   to: string;
@@ -32,10 +34,12 @@ export const FloatingDock: React.FC<FloatingDockProps> = ({
 }) => {
   const location = useLocation();
   const mouseX = useMotionValue(Infinity);
+  const { cartCount } = useCart();
 
   const defaultItems: DockItem[] = [
     { to: "/", label: "Mwanzo", icon: Home },
     { to: "/menu", label: "Menu", icon: Utensils },
+    { to: "/cart", label: "Cart", icon: ShoppingCart, badge: cartCount > 0 ? cartCount : undefined },
     { to: "/catering", label: "Catering", icon: ChefHat },
     { to: "/gallery", label: "Gallery", icon: ImageIcon },
     { to: "/contact", label: "Contact", icon: Phone },

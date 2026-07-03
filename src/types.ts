@@ -11,6 +11,8 @@ export interface MenuItem {
   badge: string | null;
   emoji: string;
   tags: string[];
+  image?: string;
+  videoUrl?: string;
 }
 
 export interface CartItem extends MenuItem {
@@ -27,4 +29,8 @@ export interface GalleryPost {
   emoji: string;
   caption: string;
   likes: number;
+  category?: 'weddings' | 'corporate' | 'ramadan' | 'family' | 'regular';
+  mediaType?: 'image' | 'video';
+  mediaUrl?: string;
+  videoUrl?: string;
 }

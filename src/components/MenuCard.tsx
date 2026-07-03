@@ -39,13 +39,22 @@ export const MenuCard: React.FC<MenuCardProps> = ({ item, onClick, className = "
           <IconClock size={11} cl="text-[#10b981]" />
           {item.time}m
         </div>
-        <span className="group-hover:scale-110 transition-transform duration-500 flex items-center justify-center select-none z-10">
-          <CustomIcon
-            symbol={item.emoji}
-            size={48}
-            cl="w-18 h-18 sm:w-16 sm:h-16 md:w-12 md:h-12 transition-all filter drop-shadow-[0_4px_12px_rgba(0,0,0,0.3)]"
+        {item.image ? (
+          <img
+            src={item.image}
+            alt={item.name}
+            referrerPolicy="no-referrer"
+            className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 select-none z-10"
           />
-        </span>
+        ) : (
+          <span className="group-hover:scale-110 transition-transform duration-500 flex items-center justify-center select-none z-10">
+            <CustomIcon
+              symbol={item.emoji}
+              size={48}
+              cl="w-18 h-18 sm:w-16 sm:h-16 md:w-12 md:h-12 transition-all filter drop-shadow-[0_4px_12px_rgba(0,0,0,0.3)]"
+            />
+          </span>
+        )}
       </div>
 
       {/* Lower Details Section */}
@@ -74,8 +83,8 @@ export const MenuCard: React.FC<MenuCardProps> = ({ item, onClick, className = "
             onClick={handleAdd}
             className={`w-8 h-8 rounded-full border border-obs3 flex items-center justify-center transition-all duration-300 select-none cursor-pointer ${
               added
-                ? "bg-[#10b981] text-[#0c0f14] shadow-sm scale-105 border-transparent"
-                : "bg-[#dc2626] text-cream shadow-sm hover:bg-[#b91c1c] hover:scale-105 active:scale-95 border-transparent"
+                ? "bg-[#10b981] text-obs shadow-sm scale-105 border-transparent"
+                : "bg-[#dc2626] text-obs shadow-sm hover:bg-[#b91c1c] hover:scale-105 active:scale-95 border-transparent"
             }`}
           >
             {added ? <IconCheck size={14} /> : <IconPlus size={14} />}

@@ -1,5 +1,15 @@
 import { MenuItem, GalleryPost } from "./types";
 
+const imgBirianiFoil = "https://lh3.googleusercontent.com/d/1y8oem5J7Xu_rwOoSoP27ddwFm__BCJBk";
+const imgGrandBiriani = "https://lh3.googleusercontent.com/d/14nDQNwPAHV1eYji7KYq22tkNuFs3jhKy";
+const imgUgaliKisamvu = "https://lh3.googleusercontent.com/d/1xZbgZHpH1TfJemQQ5RLfYaAq3PlTo0IJ";
+const imgChapatiStew = "https://lh3.googleusercontent.com/d/1l2iOV8adFD_oql9Lzbt6-LqxasPxjA4d";
+const imgFriedFish = "https://lh3.googleusercontent.com/d/1AWfiUF-gthh53q6W8mau_IvXuSpiXZGU";
+const imgGrilledFish = "https://lh3.googleusercontent.com/d/1u_KaWedfhMbhLHkvb9XlpR2M2OIC-7w_";
+const imgSharingPlatter = "https://lh3.googleusercontent.com/d/1LsS7JI5VtXf4S9N4s6drq9A3AnKmHH1o";
+const imgChipsMeat = "https://lh3.googleusercontent.com/d/1Jnej4G6SzXQOEWNTGtU7ysLdDhlWJiip";
+const imgBirianiNgombe = "https://lh3.googleusercontent.com/d/117NFnyYDFafQyqA-kxLJDA0PmmM4GZQw";
+
 export const ALL_MENU: MenuItem[] = [
   // 1. Vyakula vya Mchana / Usiku (Lunch & Dinner)
   {
@@ -12,7 +22,8 @@ export const ALL_MENU: MenuItem[] = [
     desc: "Ugali mtamu moto unaosindikizwa na mboga za majani safi, kisamvu au maharage",
     badge: "Popular",
     emoji: "🥣",
-    tags: ["Vegan", "Local"]
+    tags: ["Vegan", "Local"],
+    image: imgUgaliKisamvu
   },
   {
     id: 2,
@@ -36,7 +47,8 @@ export const ALL_MENU: MenuItem[] = [
     desc: "Ugali wa unga wa dona wenye virutubisho vingi, ukisindikizwa na mbogamboga fresh",
     badge: "Afya",
     emoji: "🥣",
-    tags: ["Vegan", "Local"]
+    tags: ["Vegan", "Local"],
+    image: imgUgaliKisamvu
   },
   {
     id: 4,
@@ -218,7 +230,8 @@ export const ALL_MENU: MenuItem[] = [
     desc: "Wali wa biriani wenye rangi na harufu nzuri sana ukiwa na mchuzi mzito wa nyama ya ng'ombe",
     badge: "Popular",
     emoji: "🍛",
-    tags: ["Halal"]
+    tags: ["Halal"],
+    image: imgBirianiNgombe
   },
   {
     id: 19,
@@ -230,7 +243,8 @@ export const ALL_MENU: MenuItem[] = [
     desc: "Biriani ya kiwango cha juu ikiandaliwa na kuku robo wa kisasa mwenye viungo vya kutosha",
     badge: "Bestseller",
     emoji: "🍛",
-    tags: ["Halal"]
+    tags: ["Halal"],
+    image: imgBirianiFoil
   },
   {
     id: 20,
@@ -242,7 +256,8 @@ export const ALL_MENU: MenuItem[] = [
     desc: "Biriani maalum ikisindikizwa na kuku mtamu wa kienyeji robo mwenye mchuzi wa viungo asilia",
     badge: "Special",
     emoji: "🍛",
-    tags: ["Halal", "Local"]
+    tags: ["Halal", "Local"],
+    image: imgBirianiFoil
   },
   {
     id: 21,
@@ -268,7 +283,9 @@ export const ALL_MENU: MenuItem[] = [
     desc: "Supu safi iliyochemshwa na mbogamboga, viazi mbatata, ndizi na vipande laini vya nyama ya ng'ombe",
     badge: "Afya",
     emoji: "🥣",
-    tags: ["Halal", "GF"]
+    tags: ["Halal", "GF"],
+    image: imgChapatiStew,
+    videoUrl: "https://docs.google.com/uc?export=download&id=1IzJzOZy4cVChK5X4VFnBeSOgD9CHnGVp"
   },
   {
     id: 23,
@@ -352,7 +369,8 @@ export const ALL_MENU: MenuItem[] = [
     desc: "Kuku mzima kabisa wa kienyeji aliyepikwa kwa utaalamu mkubwa wa makange au supu asilia ya Mbeya",
     badge: "Sharing",
     emoji: "🐔",
-    tags: ["Halal", "Local"]
+    tags: ["Halal", "Local"],
+    image: imgGrandBiriani
   },
 
   // 4. Choma Choma (Grilled)
@@ -462,7 +480,8 @@ export const ALL_MENU: MenuItem[] = [
     desc: "Samaki mzima mkubwa aliyekaangwa vizuri kwa mafuta safi hadi kuwa mkavu na mtamu",
     badge: null,
     emoji: "🐟",
-    tags: ["Local"]
+    tags: ["Local"],
+    image: imgFriedFish
   },
   {
     id: 39,
@@ -512,7 +531,8 @@ export const ALL_MENU: MenuItem[] = [
     desc: "Chips zilizovurugwa kwa mchuzi mnene, mishikaki na vipande vya soseji safi",
     badge: "Popular",
     emoji: "🍲",
-    tags: []
+    tags: [],
+    image: imgChipsMeat
   },
   {
     id: 43,
@@ -710,7 +730,8 @@ export const ALL_MENU: MenuItem[] = [
     desc: "Mchanganyiko maalum wa nyama ya choma, pilau pambe, viazi, na kachumbari safi",
     badge: "Sharing",
     emoji: "🫕",
-    tags: ["Halal", "Local"]
+    tags: ["Halal", "Local"],
+    image: imgSharingPlatter
   },
   {
     id: 59,
@@ -722,7 +743,8 @@ export const ALL_MENU: MenuItem[] = [
     desc: "Platter kubwa sana inayotosha watu 10 hadi 15. Inajumuisha wali, pilau, kuku kienyeji wawili, nyama choma, ndizi na soda",
     badge: "Family Special",
     emoji: "🎉",
-    tags: ["Halal", "Local"]
+    tags: ["Halal", "Local"],
+    image: imgGrandBiriani
   },
   {
     id: 60,
@@ -742,10 +764,112 @@ export const CATS = ["All", "Mchana & Usiku", "Biriani Special", "Mchemsho & Mak
 export const FILTERS = ["Halal", "GF", "Vegan", "Popular", "Local"];
 
 export const GALLERY_POSTS: GalleryPost[] = [
-  { emoji: "🫕", caption: "Visinia ya leo — grand platter ready for our esteemed guests! #Mbeya", likes: 142 },
-  { emoji: "🍚", caption: "Pilau Pambe inaonekana vizuri leo asubuhi jikoni kwetu. Karibuni!", likes: 98 },
-  { emoji: "🥩", caption: "Nyama choma fresh and sizzling right from the grill. #MbeyaMji", likes: 213 },
-  { emoji: "🍛", caption: "Biriani inayonukia vizuri tayari inasubiri maagizo yenu leo!", likes: 167 },
-  { emoji: "🥤", caption: "Juice asili ya passion na embe — healthy and freshly pressed daily.", likes: 89 },
-  { emoji: "🎉", caption: "Catering event ya harusi iliyofanikiwa leo! Asanteni sana kwa kutuchagua.", likes: 324 }
+  {
+    emoji: "🎉",
+    caption: "Sherehe kubwa ya harusi tuliyofanya catering ya wageni 800! Chakula kilikuwa moto na huduma ya kiwango cha juu. #Harusi #GoodChoiceCatering",
+    likes: 428,
+    category: "weddings",
+    mediaType: "image",
+    mediaUrl: imgGrandBiriani
+  },
+  {
+    emoji: "👰",
+    caption: "Kuhakikisha kila mgeni anafurahia mlo maalum wa harusi. Tazama maandalizi ya jikoni na huduma yetu ya VIP. #WeddingVibes #MbeyaEvents",
+    likes: 312,
+    category: "weddings",
+    mediaType: "video",
+    mediaUrl: "https://images.unsplash.com/photo-1469371670807-013ccf25f16a?auto=format&fit=crop&w=800&q=80",
+    videoUrl: "https://assets.mixkit.co/videos/preview/mixkit-chef-preparing-a-fresh-vegetable-salad-41712-large.mp4"
+  },
+  {
+    emoji: "🍲",
+    caption: "Platter maalum na buffet ya harusi za Kitanzania — kuanzia pilau pambe hadi mbuzi choma ya kifalme.",
+    likes: 215,
+    category: "weddings",
+    mediaType: "image",
+    mediaUrl: imgBirianiFoil
+  },
+  {
+    emoji: "🏢",
+    caption: "Huduma ya chakula cha mchana (Corporate Lunch Buffet) kwa ajili ya mkutano mkuu wa kibiashara. Professional and prompt!",
+    likes: 189,
+    category: "corporate",
+    mediaType: "image",
+    mediaUrl: imgSharingPlatter
+  },
+  {
+    emoji: "💼",
+    caption: "Hot buffet setups for dynamic corporate dinners. We handle everything from hot trays to fine dining cutlery. #BusinessDinner",
+    likes: 145,
+    category: "corporate",
+    mediaType: "video",
+    mediaUrl: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=800&q=80",
+    videoUrl: "https://assets.mixkit.co/videos/preview/mixkit-buffet-table-with-hot-food-dishes-40157-large.mp4"
+  },
+  {
+    emoji: "🤝",
+    caption: "Executive board meeting platter packages delivered straight to your office. Keep your team energized!",
+    likes: 124,
+    category: "corporate",
+    mediaType: "image",
+    mediaUrl: imgChipsMeat
+  },
+  {
+    emoji: "🕌",
+    caption: "Iftari Maalum ya Jamii — Maandalizi mazuri ya tende, sambusa, uji safi, na vinywaji vya asili kwa ajili ya kufuturu pamoja.",
+    likes: 389,
+    category: "ramadan",
+    mediaType: "image",
+    mediaUrl: imgChapatiStew
+  },
+  {
+    emoji: "🌙",
+    caption: "Mlo moto wa supu ya mboga na mchemsho maalum ukisafirishwa kwa ajili ya Iftari ya upendo na amani. #RamadanKareem",
+    likes: 298,
+    category: "ramadan",
+    mediaType: "video",
+    mediaUrl: "https://images.unsplash.com/photo-1541518763669-27fef04b14ea?auto=format&fit=crop&w=800&q=80",
+    videoUrl: "https://assets.mixkit.co/videos/preview/mixkit-serving-soup-from-a-hot-pot-40158-large.mp4"
+  },
+  {
+    emoji: "👨‍👩‍👧‍👦",
+    caption: "Mikusanyiko ya familia ni bora zaidi tukiwa na Visinia Platter kubwa na Family Combo Box yetu ya kufurahisha wote. #FamilyFirst",
+    likes: 476,
+    category: "family",
+    mediaType: "image",
+    mediaUrl: imgUgaliKisamvu
+  },
+  {
+    emoji: "🎉",
+    caption: "Kushiriki chakula kwa pamoja huleta furaha zaidi! Mikono inayojipatia kuku choma na pilau pambe kwenye sherehe ya nyumbani.",
+    likes: 342,
+    category: "family",
+    mediaType: "video",
+    mediaUrl: "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=800&q=80",
+    videoUrl: "https://assets.mixkit.co/videos/preview/mixkit-hands-of-people-sharing-food-at-a-party-40155-large.mp4"
+  },
+  {
+    emoji: "🫕",
+    caption: "Visinia ya leo — grand platter ready for our esteemed guests! #Mbeya #TraditionalFood",
+    likes: 142,
+    category: "regular",
+    mediaType: "image",
+    mediaUrl: imgFriedFish
+  },
+  {
+    emoji: "🍚",
+    caption: "Pilau Pambe inaonekana vizuri leo asubuhi jikoni kwetu. Karibuni kula chakula kilichoandaliwa kwa upendo!",
+    likes: 98,
+    category: "regular",
+    mediaType: "image",
+    mediaUrl: imgGrilledFish
+  },
+  {
+    emoji: "🥩",
+    caption: "Nyama choma fresh and sizzling right from our volcanic stone grill. Kila bite ina ladha ya asili!",
+    likes: 213,
+    category: "regular",
+    mediaType: "image",
+    mediaUrl: imgSharingPlatter
+  }
 ];
